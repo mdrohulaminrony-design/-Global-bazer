@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="utf-8">
+<title>Bunon GarmentsHub – বুনন গার্মেন্টস হাব</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface-2:#f8fafc;--ink:#0f172a;--muted:#475569;
+  --denim:#0f294a;--denim-2:#1d4ed8;--denim-ink:#ffffff;
+  --tape:#f59e0b;--tape-soft:#fef3c7;--tape-ink:#0f172a;
+  --line:#e2e8f0;--soft:#eef2f6;--ok:#10b981;--danger:#ef4444;
+  --shadow:0 10px 30px -10px rgba(15,41,74,.12);
+  --shadow-lg:0 20px 45px -15px rgba(15,41,74,.2);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090e1a;--surface:#111827;--surface-2:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;
+    --denim:#1e3a8a;--denim-2:#3b82f6;--line:#1e293b;--soft:#1e293b;
+    --shadow:0 10px 30px -10px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090e1a;--surface:#111827;--surface-2:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;
+  --denim:#1e3a8a;--denim-2:#3b82f6;--line:#1e293b;--soft:#1e293b;
+  --shadow:0 10px 30px -10px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Modern Glass Header */
+header{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:rgba(17,24,39,.85)}}
+:root[data-theme="dark"] header{background:rgba(17,24,39,.85)}
+.nav{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--tape-ink);background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:1px 8px;border-radius:6px;font-weight:800}
+.links{display:flex;gap:18px;margin-left:auto;font-size:.95rem;font-weight:500}
+.links a{text-decoration:none;color:var(--muted);transition:.2s}.links a:hover{color:var(--denim-2)}
+.nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+@media(min-width:861px){.nav-tools{margin-left:8px}}
+
+button,.btn{
+  font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);padding:8px 14px;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;transition:.18s ease;
+}
+button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+button:active,.btn:active{transform:translateY(0)}
+.primary{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f172a;border:0;font-weight:700}
+.dark{background:linear-gradient(135deg,#0f294a,#1e40af);color:#fff;border:0}
+.danger{background:var(--danger);color:#fff;border:0}
+.ghost{background:transparent;border:1px solid var(--line)}
+.sm{padding:5px 10px;font-size:.84rem;border-radius:8px}
+
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.lang button{border:0;border-radius:0;padding:6px 11px;font-size:.85rem;background:transparent;box-shadow:none;transform:none}
+.lang button[aria-pressed=true]{background:var(--denim);color:#fff}
+
+/* Ultra-Modern Hero */
+.hero{
+  background:radial-gradient(circle at 85% 20%,rgba(59,130,246,.32),transparent 45%),
+             radial-gradient(circle at 10% 80%,rgba(245,158,11,.18),transparent 40%),
+             linear-gradient(135deg,#09192f 0%,#0f294a 55%,#173b6c 100%);
+  color:#fff;padding:64px 0 0;position:relative;overflow:hidden;
+}
+.badge-pill{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:999px;
+  font-size:.86rem;color:#fde68a;margin-bottom:16px;backdrop-filter:blur(6px);
+}
+.hero h1{font-size:clamp(2rem,4.8vw,3.35rem);line-height:1.18;margin:0 0 14px;max-width:780px;font-weight:700;letter-spacing:-.01em}
+.hero p.lead{max-width:650px;color:#cbd5e1;margin:0 0 28px;font-size:1.12rem}
+
+.search-box{
+  background:var(--surface);color:var(--ink);border-radius:18px;padding:16px;
+  max-width:800px;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.15);
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:0;background:var(--soft);padding:7px 14px;font-size:.9rem;border-radius:9px;box-shadow:none}
+.tabs button[aria-selected=true]{background:var(--denim);color:#fff}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0;font:inherit;padding:12px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:680px;margin:30px 0 36px}
+.stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px}
+.stat-card b{display:block;font-size:1.65rem;color:#fbbf24;line-height:1.2}
+.stat-card span{font-size:.9rem;color:#cbd5e1}
+.tape{height:28px;background:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#0f172a 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#0f172a 0 2px,transparent 2px 50px);
+  background-size:100% 9px,100% 16px;background-repeat:repeat-x;background-position:bottom}
+
+section{padding:68px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);margin:0 0 6px;line-height:1.22}
+.sub{color:var(--muted);margin:0;max-width:640px}
+.alt{background:var(--soft)}
+
+/* Cards & Grid */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);transition:.22s ease;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.45rem;margin-bottom:10px}
+.card h3{margin:4px 0 6px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Multi-Image Product Gallery */
+.p-media{position:relative;border-radius:12px;overflow:hidden;background:var(--surface-2);margin-bottom:12px;aspect-ratio:16/10;cursor:pointer}
+.p-media img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.p-media:hover img{transform:scale(1.03)}
+.img-count{
+  position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.78);color:#fff;
+  font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.thumbs-mini{display:flex;gap:6px;margin:-4px 0 10px;overflow-x:auto}
+.thumbs-mini img{width:42px;height:42px;object-fit:cover;border-radius:7px;border:2px solid transparent;cursor:pointer;flex-shrink:0}
+.thumbs-mini img.active{border-color:var(--tape)}
+
+.badge-v{display:inline-flex;align-items:center;gap:4px;background:#dcfce7;color:#166534;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.meta{font-size:.86rem;color:var(--muted);margin:4px 0}
+.price-tag{font-weight:700;color:var(--denim-2);font-size:1.02rem;margin:6px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+
+/* Filter Chips */
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.srch{flex:1;min-width:240px;max-width:440px;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--denim);color:#fff;border-color:var(--denim)}
+
+/* Jobs */
+.jobs{display:grid;gap:12px}
+.job{
+  display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px 20px;flex-wrap:wrap;box-shadow:var(--shadow);
+}
+.job-info{flex:1 1 260px}
+.job-info strong{display:block;font-size:1.08rem}
+.job-info span{color:var(--muted);font-size:.92rem}
+
+/* Plans */
+.plans{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.plan.hot{border:2px solid var(--tape);position:relative}
+.plan .tag{position:absolute;top:-13px;left:20px;background:var(--tape);color:#0f172a;font-size:.8rem;font-weight:800;padding:3px 13px;border-radius:999px}
+.price{font-size:2.1rem;font-weight:800;margin:8px 0}.price small{font-size:.92rem;color:var(--muted);font-weight:500}
+.plan ul{padding:0;margin:14px 0 22px;list-style:none;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;font-size:.96rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+
+/* Admin Control Center */
+.admin-wrap{border-top:3px solid var(--tape)}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.admin-tabs button[aria-selected=true]{background:var(--denim);color:#fff}
+.admin-grid{display:grid;gap:14px}
+.admin-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.admin-item-main{flex:1 1 280px}
+.admin-item-acts{display:flex;gap:6px;flex-wrap:wrap}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{font-size:1.5rem;display:block;color:var(--denim-2)}
+
+/* Modal & Multi-image Preview */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(540px,94vw);max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(9,14,26,.65);backdrop-filter:blur(4px)}
+dialog h3{margin-top:0}
+dialog label{display:block;margin:11px 0;font-size:.93rem;font-weight:600}
+dialog input,dialog select,dialog textarea{
+  display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);
+}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.prev-item{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.prev-item img{width:100%;height:100%;object-fit:cover}
+.prev-item button{
+  position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:50%;
+  background:rgba(239,68,68,.92);color:#fff;border:0;font-size:.75rem;
+}
+.gallery-main{width:100%;max-height:320px;object-fit:contain;background:#090e1a;border-radius:12px}
+.gallery-strip{display:flex;gap:8px;margin:10px 0;overflow-x:auto;padding-bottom:4px}
+.gallery-strip img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
+.gallery-strip img.active{border-color:var(--tape)}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#0f172a;color:#fff;padding:11px 20px;border-radius:12px;z-index:50;box-shadow:var(--shadow-lg);font-weight:600}
+#aib{position:fixed;right:18px;bottom:18px;z-index:25;border-radius:999px;padding:12px 20px;box-shadow:var(--shadow-lg)}
+footer{background:#09192f;color:#cbd5e1;padding:42px 0;font-size:.94rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+@media(max-width:860px){.links{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#0f294a"></rect>
+        <g fill="#f59e0b"><rect x="8" y="14" width="48" height="8" rx="2"></rect><rect x="8" y="28" width="48" height="8" rx="2"></rect><rect x="8" y="42" width="48" height="8" rx="2"></rect></g>
+        <g fill="#e2e8f0"><rect x="14" y="8" width="8" height="48" rx="2"></rect><rect x="28" y="8" width="8" height="48" rx="2"></rect><rect x="42" y="8" width="8" height="48" rx="2"></rect></g>
+      </svg>
+      <span id="brandTitle">Bunon <b>GarmentsHub</b></span>
+    </a>
+    <nav class="links">
+      <a href="#services" data-i18n="n_services">সেবা</a>
+      <a href="#market" data-i18n="n_market">মার্কেটপ্লেস</a>
+      <a href="#jobs" data-i18n="n_jobs">চাকরি</a>
+      <a href="#global" data-i18n="n_global">আন্তর্জাতিক</a>
+      <a href="#premium" data-i18n="n_premium">প্রিমিয়াম</a>
+      <a href="#contact" data-i18n="n_contact">যোগাযোগ</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang" role="group">
+        <button data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="ghost sm" id="themeBtn" title="Theme">🌓</button>
+      <button class="dark sm" id="adminToggleBtn">⚙️ অ্যাডমিন প্যানেল</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="badge-pill" id="heroBadge">✨ Next-Gen B2B Apparel &amp; Sourcing Ecosystem</div>
+      <h1 id="heroTitle">গার্মেন্টসের সব কাজ, এক আধুনিক প্ল্যাটফর্মে</h1>
+      <p class="lead" id="heroSub">পণ্য বানান, অর্ডার দিন বা নিন, একাধিক ছবিসহ পণ্য পোস্ট করুন, কর্মী খুঁজুন আর বিশ্ববাজারে ব্যবসা করুন।</p>
+
+      <div class="search-box">
+        <div class="tabs" id="tabs">
+          <button aria-selected="true" data-t="t_prod">পণ্য</button>
+          <button aria-selected="false" data-t="t_fact">কারখানা</button>
+          <button aria-selected="false" data-t="t_acc">এক্সেসরিজ</button>
+          <button aria-selected="false" data-t="t_work">কর্মী</button>
+        </div>
+        <div class="row">
+          <input id="q" type="search" placeholder="যেমন: পোলো শার্ট, ডেনিম প্যান্ট">
+          <button class="primary" id="go" data-i18n="search">খুঁজুন</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><b id="st1">12,000+</b><span data-i18n="s1">যাচাইকৃত কারখানা</span></div>
+        <div class="stat-card"><b id="st2">45+</b><span data-i18n="s2">দেশের ক্রেতা</span></div>
+        <div class="stat-card"><b id="st3">8,500+</b><span data-i18n="s3">চলমান অর্ডার</span></div>
+      </div>
+    </div>
+    <div class="tape"></div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="sv_h">আপনার ব্যবসার জন্য যা যা লাগবে</h2>
+          <p class="sub" data-i18n="sv_p">উৎপাদন থেকে রপ্তানি পর্যন্ত পুরো গার্মেন্টস চেইন এখানে।</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">🏭</div><h3 data-i18n="c1h">পণ্য তৈরি করুন বা করিয়ে নিন</h3><p data-i18n="c1p">নিজের কারখানার ক্ষমতা দেখান, অথবা ডিজাইন দিয়ে উপযুক্ত কারখানা বেছে নিন।</p></div>
+        <div class="card"><div class="ico">📦</div><h3 data-i18n="c2h">অর্ডার দিন ও নিন</h3><p data-i18n="c2p">কোটেশন চেয়ে বা পাঠিয়ে দরদাম করুন। অর্ডারের অবস্থা এক জায়গায় দেখুন।</p></div>
+        <div class="card"><div class="ico">🪡</div><h3 data-i18n="c3h">এক্সেসরিজ কেনাবেচা</h3><p data-i18n="c3p">সুই, সুতা, বোতাম, জিপার, লেবেল, কাপড় ও মেশিনের যন্ত্রাংশ।</p></div>
+        <div class="card"><div class="ico">👷</div><h3 data-i18n="c4h">কর্মী ও কাজ</h3><p data-i18n="c4p">কর্মী নিয়োগ দিন বা নিজের প্রোফাইল যোগ করে কাজ খুঁজুন।</p></div>
+        <div class="card"><div class="ico">🌍</div><h3 data-i18n="c5h">বিশ্ববাজারে বিক্রি</h3><p data-i18n="c5p">বিভিন্ন দেশের ক্রেতার কাছে আপনার পণ্য পৌঁছান।</p></div>
+        <div class="card"><div class="ico">🛡️</div><h3 data-i18n="c6h">যাচাইকৃত সদস্য</h3><p data-i18n="c6p">ট্রেড লাইসেন্স ও রেটিং দেখে নিশ্চিন্তে লেনদেন করুন।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace with Multi-Image Public Posts -->
+  <section id="market" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="m_h">লাইভ মার্কেটপ্লেস</h2>
+          <p class="sub" data-i18n="m_p">যেকোনো গার্মেন্টস সামগ্রী একাধিক ছবিসহ পোস্ট করুন বা খুঁজে নিন।</p>
+        </div>
+        <button class="primary" id="addp">+ পণ্য পোস্ট করুন (একাধিক ছবি)</button>
+      </div>
+      <div class="filter-bar">
+        <input id="sq" type="search" class="srch" placeholder="পণ্য, কোম্পানি বা চাকরি খুঁজুন...">
+      </div>
+      <div class="chips" id="cats"><button class="chip" aria-pressed="true">সব</button><button class="chip" aria-pressed="false">তৈরি পোশাক</button><button class="chip" aria-pressed="false">সুই</button><button class="chip" aria-pressed="false">সুতা</button><button class="chip" aria-pressed="false">বোতাম</button><button class="chip" aria-pressed="false">জিপার</button><button class="chip" aria-pressed="false">লেবেল ও ট্যাগ</button><button class="chip" aria-pressed="false">কাপড়</button><button class="chip" aria-pressed="false">সেলাই মেশিন</button><button class="chip" aria-pressed="false">প্যাকেজিং</button></div>
+      <div class="grid" id="plist"><div class="card"><div class="p-media"><img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'&gt;&lt;rect width='100%' height='100%' fill='%230f294a'/&gt;&lt;text x='50%' y='46%' fill='%23fbbf24' font-size='28' font-family='sans-serif' text-anchor='middle'&gt;Export Polo Shirt - Front View&lt;/text&gt;&lt;text x='50%' y='60%' fill='%23cbd5e1' font-size='18' font-family='sans-serif' text-anchor='middle'&gt;220 GSM PK Cotton · Chattogram&lt;/text&gt;&lt;/svg&gt;" alt="১০০% কটন পোলো শার্ট (এক্সপোর্ট কোয়ালিটি)"><span class="img-count">📷 2টি ছবি</span></div><div class="thumbs-mini"><img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'&gt;&lt;rect width='100%' height='100%' fill='%230f294a'/&gt;&lt;text x='50%' y='46%' fill='%23fbbf24' font-size='28' font-family='sans-serif' text-anchor='middle'&gt;Export Polo Shirt - Front View&lt;/text&gt;&lt;text x='50%' y='60%' fill='%23cbd5e1' font-size='18' font-family='sans-serif' text-anchor='middle'&gt;220 GSM PK Cotton · Chattogram&lt;/text&gt;&lt;/svg&gt;" class="active"><img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'&gt;&lt;rect width='100%' height='100%' fill='%231e3a8a'/&gt;&lt;text x='50%' y='46%' fill='%23ffffff' font-size='28' font-family='sans-serif' text-anchor='middle'&gt;Collar &amp;amp; Stitching Detail&lt;/text&gt;&lt;text x='50%' y='60%' fill='%23fde68a' font-size='18' font-family='sans-serif' text-anchor='middle'&gt;QC Passed · Custom Label Ready&lt;/text&gt;&lt;/svg&gt;"></div><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"><h3 style="cursor: pointer;">১০০% কটন পোলো শার্ট (এক্সপোর্ট কোয়ালিটি)</h3><span class="badge-v">✓ Verified</span><span class="badge-v">⭐ Top</span></div><p class="meta">তৈরি পোশাক · আল্লাহ দান গার্মেন্টস সাপ্লাই</p><div class="price-tag">৳২৮০ / পিস · MOQ: ৫০০ পিস</div><p>২২০ জিএসএম পিকে কটন, কাস্টম এমব্রয়ডারি ও নিজস্ব ব্র্যান্ড লেবেলসহ তৈরি করা যাবে।</p><div class="acts"><button class="dark sm">কোটেশন চান</button><a class="btn sm" href="https://wa.me/8801963992073?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Bunon%20GarmentsHub-%E0%A6%8F%20%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A6%A3%E0%A7%8D%E0%A6%AF%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%9B%E0%A6%BF%3A%20%E0%A7%A7%E0%A7%A6%E0%A7%A6%25%20%E0%A6%95%E0%A6%9F%E0%A6%A8%20%E0%A6%AA%E0%A7%8B%E0%A6%B2%E0%A7%8B%20%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%20(%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9F%E0%A6%BF)" target="_blank" rel="noopener">WhatsApp</a><button class="ghost sm">এডিট</button></div></div><div class="card"><div class="p-media"><img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'&gt;&lt;rect width='100%' height='100%' fill='%231e293b'/&gt;&lt;text x='50%' y='46%' fill='%2338bdf8' font-size='28' font-family='sans-serif' text-anchor='middle'&gt;Industrial Spun Polyester Thread&lt;/text&gt;&lt;text x='50%' y='60%' fill='%23e2e8f0' font-size='18' font-family='sans-serif' text-anchor='middle'&gt;All Shades Available · Fast Delivery&lt;/text&gt;&lt;/svg&gt;" alt="ইন্ডাস্ট্রিয়াল সুইং থ্রেড ও বাটন সেট"></div><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"><h3 style="cursor: pointer;">ইন্ডাস্ট্রিয়াল সুইং থ্রেড ও বাটন সেট</h3><span class="badge-v">✓ Verified</span></div><p class="meta">সুতা · চট্টগ্রাম এক্সেসরিজ মার্ট</p><div class="price-tag">৳১৪৫ / কোন · MOQ: ১০০ কোন</div><p>৪০/২ স্পান পলিয়েস্টার সেলাই সুতা, সব রঙে স্টকে আছে।</p><div class="acts"><button class="dark sm">কোটেশন চান</button><a class="btn sm" href="https://wa.me/8801620311414?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Bunon%20GarmentsHub-%E0%A6%8F%20%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A6%A3%E0%A7%8D%E0%A6%AF%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%9B%E0%A6%BF%3A%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A7%81%E0%A6%87%E0%A6%82%20%E0%A6%A5%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A1%20%E0%A6%93%20%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%E0%A6%B8%E0%A7%87%E0%A6%9F" target="_blank" rel="noopener">WhatsApp</a><button class="ghost sm">এডিট</button></div></div></div>
+    </div>
+  </section>
+
+  <!-- Jobs -->
+  <section id="jobs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="j_h">গার্মেন্টসের কাজের বাজার</h2>
+          <p class="sub" data-i18n="j_p">অপারেটর, কাটিং মাস্টার, কোয়ালিটি ইন্সপেক্টর, মার্চেন্ডাইজার—সবার জন্য।</p>
+        </div>
+        <button class="primary" id="addj">+ চাকরির পোস্ট দিন</button>
+      </div>
+      <div class="jobs" id="jlist"><div class="job"><div class="job-info"><strong>সুইং অপারেটর (প্লেন ও ওভারলক) — আল্লাহ দান গার্মেন্টস সাপ্লাই</strong><span>চট্টগ্রাম ইপিজেড · ৳১৮,০০০–২২,০০০ / ঘণ্টাভিত্তিক</span></div><div class="acts" style="padding-top: 0px;"><button class="dark sm">আবেদন করুন</button><button class="ghost sm">এডিট</button></div></div><div class="job"><div class="job-info"><strong>কোয়ালিটি ইন্সপেক্টর — আর্টিস্টিক অ্যাপারেলস</strong><span>চট্টগ্রাম · ৳২৫,০০০–৩২,০০০</span></div><div class="acts" style="padding-top: 0px;"><button class="dark sm">আবেদন করুন</button><button class="ghost sm">এডিট</button></div></div><div class="job"><div class="job-info"><strong>মার্চেন্ডাইজার — বেঙ্গল নিটওয়্যার লিমিটেড</strong><span>ঢাকা / গাজীপুর · ৳৩৫,০০০–৫০,০০০</span></div><div class="acts" style="padding-top: 0px;"><button class="dark sm">আবেদন করুন</button><button class="ghost sm">এডিট</button></div></div></div>
+    </div>
+  </section>
+
+  <!-- Global -->
+  <section id="global" class="alt">
+    <div class="wrap">
+      <h2 data-i18n="g_h">আন্তর্জাতিক ট্রেড</h2>
+      <p class="sub" style="margin-bottom:20px" data-i18n="g_p">ক্রেতা ও সরবরাহকারীর সাথে সরাসরি যোগাযোগ করুন। দুই ভাষায় চ্যাট ও কোটেশন।</p>
+      <div class="chips">
+        <span class="chip" data-i18n="co1">যুক্তরাষ্ট্র</span><span class="chip" data-i18n="co2">জার্মানি</span>
+        <span class="chip" data-i18n="co3">যুক্তরাজ্য</span><span class="chip" data-i18n="co4">ভারত</span>
+        <span class="chip" data-i18n="co5">চীন</span><span class="chip" data-i18n="co6">তুরস্ক</span>
+        <span class="chip" data-i18n="co7">সংযুক্ত আরব আমিরাত</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium -->
+  <section id="premium">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="p_h">প্রিমিয়াম সদস্যতা</h2>
+          <p class="sub" data-i18n="p_p">বেশি ক্রেতার কাছে পৌঁছাতে এবং আগে সুযোগ পেতে প্রিমিয়াম নিন।</p>
+        </div>
+      </div>
+      <div class="plans" id="planList"><div class="plan"><h3>ফ্রি</h3><div class="price">৳0<small> / মাস</small></div><ul><li>প্রোফাইল ও ৫টি পণ্য</li><li>একাধিক ছবি আপলোড</li><li>মাসে ৫টি কোটেশন</li><li>চাকরির পোস্ট দেখা</li></ul><button>ফ্রি শুরু করুন</button></div><div class="plan hot"><span class="tag">সবচেয়ে জনপ্রিয়</span><h3>প্রিমিয়াম</h3><div class="price">৳1,999<small> / মাস</small></div><ul><li>আনলিমিটেড পণ্য ও ছবি</li><li>সার্চে উপরে দেখা যাবে</li><li>যাচাইকৃত ব্যাজ (Verified)</li><li>আন্তর্জাতিক ক্রেতার তালিকা</li></ul><button class="primary">প্রিমিয়াম নিন</button></div><div class="plan"><h3>এন্টারপ্রাইজ</h3><div class="price">৳7,999<small> / মাস</small></div><ul><li>প্রিমিয়ামের সব সুবিধা</li><li>নিজস্ব অ্যাকাউন্ট ম্যানেজার</li><li>ফিচার্ড হোম ব্যানার</li><li>মাল্টি-ইউজার টিম অ্যাকাউন্ট</li></ul><button class="dark">প্রিমিয়াম নিন</button></div></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <h2 data-i18n="ct_h">আমাদের সাথে যোগাযোগ করুন</h2>
+      <p class="sub" style="margin-bottom:24px" data-i18n="ct_p">প্রশ্ন, সাহায্য বা প্রিমিয়াম নিয়ে সরাসরি কথা বলুন।</p>
+      <div class="grid" id="contactGrid"><div class="card"><div class="ico">📞</div><h3>ফোন</h3><p><a href="tel:+8801620311414">+880 1620-311414</a></p></div><div class="card"><div class="ico">💬</div><h3>WhatsApp</h3><p><a href="https://wa.me/8801963992073" target="_blank" rel="noopener">+880 1963-992073</a></p></div><div class="card"><div class="ico">✉️</div><h3>ইমেইল</h3><p><a href="mailto:rahem1173@gmail.com">rahem1173@gmail.com</a></p></div><div class="card"><div class="ico">📍</div><h3>অফিসের ঠিকানা</h3><p>আগ্রাবাদ, চট্টগ্রাম, বাংলাদেশ</p></div><div class="card"><div class="ico">👍</div><h3>ফেসবুক পেজ</h3><p><a href="https://www.facebook.com/share/1EzJ3pGfY7/" target="_blank" rel="noopener">আমাদের পেজে যান</a></p></div></div>
+    </div>
+  </section>
+
+  <!-- Full Admin Control Center -->
+  <section id="admin" class="admin-wrap">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>⚙️ <span id="admTitle">অ্যাডমিন কন্ট্রোল প্যানেল</span></h2>
+          <p class="sub" id="admSub">পণ্য, একাধিক ছবি, চাকরি, ক্যাটাগরি, কোটেশন, সদস্যতা ও সাইটের তথ্য এখান থেকে নিয়ন্ত্রণ ও এডিট করুন।</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ghost sm" id="exportJsonBtn">ব্যাকআপ (JSON)</button>
+          <button class="ghost sm" id="acsv">CSV ডাউনলোড</button>
+          <button class="danger sm" id="logoutAdminBtn">লগআউট</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="adminKpis"><div class="kpi"><b>2</b><span class="meta">মোট পণ্য</span></div><div class="kpi"><b>3</b><span class="meta">চলমান চাকরি</span></div><div class="kpi"><b>0</b><span class="meta">কোটেশন ও আবেদন</span></div><div class="kpi"><b>9</b><span class="meta">ক্যাটাগরি</span></div></div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button aria-selected="false" data-atab="products">পণ্য ও ছবি ম্যানেজ (2)</button>
+        <button aria-selected="false" data-atab="jobs">চাকরি ম্যানেজ (3)</button>
+        <button aria-selected="false" data-atab="inquiries">কোটেশন ও আবেদন (0)</button>
+        <button aria-selected="false" data-atab="categories">ক্যাটাগরি এডিট</button>
+        <button aria-selected="true" data-atab="settings">সাইট সেটিংস ও পাসওয়ার্ড</button>
+      </div>
+
+      <div id="adminBody"><div class="card" style="margin-bottom: 18px; border: 1.5px solid var(--tape); background: var(--surface);"><h3>🌐 ফ্রি ডোমেইন ও হোস্টিংয়ে সাইট লাইভ (পাবলিশ) করুন</h3><p class="meta">এই index.html ফাইলটি সম্পূর্ণ স্ট্যান্ডঅ্যালোন। নিচের যেকোনো ফ্রি হোস্টিংয়ে আপলোড করলেই একটি ফ্রি সাব-ডোমেইন (যেমন: bunon-garmentshub.netlify.app) ও SSL সহ লাইভ হয়ে যাবে:</p><div class="acts"><a class="btn primary sm" href="https://app.netlify.com/drop" target="_blank" rel="noopener">🚀 Netlify Drop (সবচেয়ে সহজ)</a><a class="btn primary sm" href="https://vercel.com/new" target="_blank" rel="noopener">▲ Vercel Free</a><a class="btn primary sm" href="https://pages.github.com/" target="_blank" rel="noopener">🐙 GitHub Pages</a><button class="dark sm" type="button">⬇️ লাইভ index.html ডাউনলোড করুন</button></div></div><form class="card" style="max-width: 680px;"><h3>ওয়েবসাইটের সব তথ্য এডিট করুন</h3><label>Brand First Word<input name="brandMain"></label><label>Brand Highlight Word<input name="brandHighlight"></label><label>হিরো শিরোনাম (বাংলা)<input name="heroBn"></label><label>Hero Title (English)<input name="heroEn"></label><label>হিরো বিবরণ (বাংলা)<input name="heroSubBn"></label><label>Hero Subtitle (English)<input name="heroSubEn"></label><label>পরিসংখ্যান ১ (কারখানা)<input name="stat1"></label><label>পরিসংখ্যান ২ (দেশ)<input name="stat2"></label><label>পরিসংখ্যান ৩ (অর্ডার)<input name="stat3"></label><label>ফোন নম্বর<input name="phone"></label><label>WhatsApp নম্বর<input name="whatsapp"></label><label>ইমেইল<input name="email"></label><label>অফিস ঠিকানা (বাংলা)<input name="addressBn"></label><label>Office Address (English)<input name="addressEn"></label><label>ফেসবুক পেজ লিংক<input name="facebook"></label><label>ফ্রি প্ল্যান দাম<input name="priceFree"></label><label>প্রিমিয়াম প্ল্যান দাম<input name="pricePro"></label><label>এন্টারপ্রাইজ প্ল্যান দাম<input name="priceEnt"></label><label>নতুন অ্যাডমিন পাসওয়ার্ড<input name="adminPass"></label><button class="primary" type="submit" style="margin-top: 14px;">সব পরিবর্তন সেভ করুন</button></form></div>
+    </div>
+  </section>
+</main>
+
+<button id="aib" class="primary">🤖 সহকারী</button>
+<dialog id="dlg"><form id="frm"><h3>🔐 অ্যাডমিন লগইন</h3><p class="meta">ডিফল্ট পাসওয়ার্ড: bunon2026 (লগইন করে পরিবর্তন করতে পারবেন)</p><label>পাসওয়ার্ড দিন<input type="password" required="" placeholder="bunon2026"></label><div class="acts"><button class="ghost" type="button">বাতিল</button><button class="dark" type="submit">লগইন</button></div></form></dialog>
+<div id="toast" role="status" hidden="">অ্যাডমিন প্যানেল আনলক হয়েছে</div>
+
+<footer>
+  <div class="wrap">
+    <div><strong id="ftBrand">Bunon GarmentsHub</strong><br><span data-i18n="ft">বাংলাদেশের গার্মেন্টস শিল্পের আধুনিক ডিজিটাল বাজার</span></div>
+    <div id="ftCopy">© 2026 Bunon GarmentsHub · Chattogram, Bangladesh</div>
+  </div>
+</footer>
+
+<script>
+var D = {
+  bn: {
+    n_services:"সেবা", n_market:"মার্কেটপ্লেস", n_jobs:"চাকরি", n_global:"আন্তর্জাতিক", n_premium:"প্রিমিয়াম", n_contact:"যোগাযোগ",
+    ct_h:"আমাদের সাথে যোগাযোগ করুন", ct_p:"প্রশ্ন, সাহায্য বা প্রিমিয়াম নিয়ে সরাসরি কথা বলুন।",
+    ct_call:"ফোন", ct_mail:"ইমেইল", ct_addr:"অফিসের ঠিকানা", ct_fb:"ফেসবুক পেজ", ct_fbl:"আমাদের পেজে যান",
+    t_prod:"পণ্য", t_fact:"কারখানা", t_acc:"এক্সেসরিজ", t_work:"কর্মী", search:"খুঁজুন",
+    ph_t_prod:"যেমন: পোলো শার্ট, ডেনিম প্যান্ট", ph_t_fact:"যেমন: নিটওয়্যার কারখানা, চট্টগ্রাম",
+    ph_t_acc:"যেমন: সুতা, বোতাম, জিপার", ph_t_work:"যেমন: সুইং অপারেটর",
+    s1:"যাচাইকৃত কারখানা", s2:"দেশের ক্রেতা", s3:"চলমান অর্ডার",
+    sv_h:"আপনার ব্যবসার জন্য যা যা লাগবে", sv_p:"উৎপাদন থেকে রপ্তানি পর্যন্ত পুরো গার্মেন্টস চেইন এখানে।",
+    c1h:"পণ্য তৈরি করুন বা করিয়ে নিন", c1p:"নিজের কারখানার ক্ষমতা দেখান, অথবা ডিজাইন দিয়ে উপযুক্ত কারখানা বেছে নিন।",
+    c2h:"অর্ডার দিন ও নিন", c2p:"কোটেশন চেয়ে বা পাঠিয়ে দরদাম করুন। অর্ডারের অবস্থা এক জায়গায় দেখুন।",
+    c3h:"এক্সেসরিজ কেনাবেচা", c3p:"সুই, সুতা, বোতাম, জিপার, লেবেল, কাপড় ও মেশিনের যন্ত্রাংশ।",
+    c4h:"কর্মী ও কাজ", c4p:"কর্মী নিয়োগ দিন বা নিজের প্রোফাইল যোগ করে কাজ খুঁজুন।",
+    c5h:"বিশ্ববাজারে বিক্রি", c5p:"বিভিন্ন দেশের ক্রেতার কাছে আপনার পণ্য পৌঁছান।",
+    c6h:"যাচাইকৃত সদস্য", c6p:"ট্রেড লাইসেন্স ও রেটিং দেখে নিশ্চিন্তে লেনদেন করুন।",
+    m_h:"লাইভ মার্কেটপ্লেস", m_p:"যেকোনো গার্মেন্টস সামগ্রী একাধিক ছবিসহ পোস্ট করুন বা খুঁজে নিন।",
+    j_h:"গার্মেন্টসের কাজের বাজার", j_p:"অপারেটর, কাটিং মাস্টার, কোয়ালিটি ইন্সপেক্টর, মার্চেন্ডাইজার—সবার জন্য।",
+    apply:"আবেদন করুন", post:"কর্মী চেয়ে পোস্ট দিন",
+    g_h:"আন্তর্জাতিক ট্রেড", g_p:"ক্রেতা ও সরবরাহকারীর সাথে সরাসরি যোগাযোগ করুন। দুই ভাষায় চ্যাট ও কোটেশন।",
+    co1:"যুক্তরাষ্ট্র", co2:"জার্মানি", co3:"যুক্তরাজ্য", co4:"ভারত", co5:"চীন", co6:"তুরস্ক", co7:"সংযুক্ত আরব আমিরাত",
+    p_h:"প্রিমিয়াম সদস্যতা", p_p:"বেশি ক্রেতার কাছে পৌঁছাতে এবং আগে সুযোগ পেতে প্রিমিয়াম নিন।",
+    mo:" / মাস", pop:"সবচেয়ে জনপ্রিয়", start:"ফ্রি শুরু করুন", go_p:"প্রিমিয়াম নিন",
+    ft:"বাংলাদেশের গার্মেন্টস শিল্পের আধুনিক ডিজিটাল বাজার"
+  },
+  en: {
+    n_services:"Services", n_market:"Marketplace", n_jobs:"Jobs", n_global:"Global", n_premium:"Premium", n_contact:"Contact",
+    ct_h:"Contact us", ct_p:"Talk to us directly about questions, support or Premium.",
+    ct_call:"Phone", ct_mail:"Email", ct_addr:"Office address", ct_fb:"Facebook page", ct_fbl:"Visit our page",
+    t_prod:"Products", t_fact:"Factories", t_acc:"Accessories", t_work:"Workers", search:"Search",
+    ph_t_prod:"e.g. polo shirt, denim pants", ph_t_fact:"e.g. knitwear factory, Chattogram",
+    ph_t_acc:"e.g. thread, buttons, zippers", ph_t_work:"e.g. sewing operator",
+    s1:"Verified factories", s2:"Buyer countries", s3:"Active orders",
+    sv_h:"Everything your business needs", sv_p:"The whole garments chain, from production to export.",
+    c1h:"Make or outsource products", c1p:"Show your factory capacity, or share a design and pick the right factory.",
+    c2h:"Place and take orders", c2p:"Request or send quotes, negotiate, and track every order in one place.",
+    c3h:"Buy and sell accessories", c3p:"Needles, thread, buttons, zippers, labels, fabric and machine parts.",
+    c4h:"Workers and jobs", c4p:"Hire staff, or add your profile and find work.",
+    c5h:"Sell to the world", c5p:"Reach buyers in many countries with your products.",
+    c6h:"Verified members", c6p:"Check trade licenses and ratings before you deal.",
+    m_h:"Live Marketplace", m_p:"Post or discover garments supplies with multi-photo galleries.",
+    j_h:"Garments job market", j_p:"For operators, cutting masters, quality inspectors, merchandisers and more.",
+    apply:"Apply", post:"Post a job",
+    g_h:"International trade", g_p:"Contact buyers and suppliers directly, with chat and quotes in two languages.",
+    co1:"United States", co2:"Germany", co3:"United Kingdom", co4:"India", co5:"China", co6:"Türkiye", co7:"UAE",
+    p_h:"Premium membership", p_p:"Go premium to reach more buyers and get early access to deals.",
+    mo:" / month", pop:"Most popular", start:"Start free", go_p:"Get Premium",
+    ft:"The modern digital B2B marketplace for the garments industry"
+  }
+};
+
+var STORE_KEY = "bunon_garmentshub_v2026";
+var DEFAULT_DATA = {
+  adminPass: "bunon2026",
+  settings: {
+    brandMain: "Bunon",
+    brandHighlight: "GarmentsHub",
+    heroBn: "গার্মেন্টসের সব কাজ, এক আধুনিক প্ল্যাটফর্মে",
+    heroEn: "Everything garments, on one modern platform",
+    heroSubBn: "পণ্য বানান, অর্ডার দিন বা নিন, একাধিক ছবিসহ পণ্য পোস্ট করুন, কর্মী খুঁজুন আর বিশ্ববাজারে ব্যবসা করুন।",
+    heroSubEn: "Manufacture products, place or receive orders, post items with multiple photos, hire staff, and trade globally.",
+    stat1: "12,000+",
+    stat2: "45+",
+    stat3: "8,500+",
+    phone: "+880 1620-311414",
+    whatsapp: "+880 1963-992073",
+    email: "rahem1173@gmail.com",
+    addressBn: "আগ্রাবাদ, চট্টগ্রাম, বাংলাদেশ",
+    addressEn: "Agrabad, Chattogram, Bangladesh",
+    facebook: "https://www.facebook.com/share/1EzJ3pGfY7/",
+    priceFree: "৳0",
+    pricePro: "৳1,999",
+    priceEnt: "৳7,999",
+    aiNote: ""
+  },
+  cats: [
+    {bn:"তৈরি পোশাক", en:"Apparel"},
+    {bn:"সুই", en:"Needles"},
+    {bn:"সুতা", en:"Thread"},
+    {bn:"বোতাম", en:"Buttons"},
+    {bn:"জিপার", en:"Zippers"},
+    {bn:"লেবেল ও ট্যাগ", en:"Labels & Tags"},
+    {bn:"কাপড়", en:"Fabric"},
+    {bn:"সেলাই মেশিন", en:"Sewing Machines"},
+    {bn:"প্যাকেজিং", en:"Packaging"}
+  ],
+  products: [
+    {
+      id: "p1",
+      name: "১০০% কটন পোলো শার্ট (এক্সপোর্ট কোয়ালিটি)",
+      cat: "Apparel",
+      price: "৳২৮০ / পিস",
+      moq: "৫০০ পিস",
+      company: "আল্লাহ দান গার্মেন্টস সাপ্লাই",
+      phone: "01963992073",
+      desc: "২২০ জিএসএম পিকে কটন, কাস্টম এমব্রয়ডারি ও নিজস্ব ব্র্যান্ড লেবেলসহ তৈরি করা যাবে।",
+      verified: true,
+      featured: true,
+      imgs: [
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%230f294a'/><text x='50%' y='46%' fill='%23fbbf24' font-size='28' font-family='sans-serif' text-anchor='middle'>Export Polo Shirt - Front View</text><text x='50%' y='60%' fill='%23cbd5e1' font-size='18' font-family='sans-serif' text-anchor='middle'>220 GSM PK Cotton · Chattogram</text></svg>",
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%231e3a8a'/><text x='50%' y='46%' fill='%23ffffff' font-size='28' font-family='sans-serif' text-anchor='middle'>Collar &amp; Stitching Detail</text><text x='50%' y='60%' fill='%23fde68a' font-size='18' font-family='sans-serif' text-anchor='middle'>QC Passed · Custom Label Ready</text></svg>"
+      ],
+      at: Date.now() - 3600000
+    },
+    {
+      id: "p2",
+      name: "ইন্ডাস্ট্রিয়াল সুইং থ্রেড ও বাটন সেট",
+      cat: "Thread",
+      price: "৳১৪৫ / কোন",
+      moq: "১০০ কোন",
+      company: "চট্টগ্রাম এক্সেসরিজ মার্ট",
+      phone: "01620311414",
+      desc: "৪০/২ স্পান পলিয়েস্টার সেলাই সুতা, সব রঙে স্টকে আছে।",
+      verified: true,
+      featured: false,
+      imgs: [
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%231e293b'/><text x='50%' y='46%' fill='%2338bdf8' font-size='28' font-family='sans-serif' text-anchor='middle'>Industrial Spun Polyester Thread</text><text x='50%' y='60%' fill='%23e2e8f0' font-size='18' font-family='sans-serif' text-anchor='middle'>All Shades Available · Fast Delivery</text></svg>"
+      ],
+      at: Date.now() - 7200000
+    }
+  ],
+  jobs: [
+    {id:"j1", title:"সুইং অপারেটর (প্লেন ও ওভারলক)", company:"আল্লাহ দান গার্মেন্টস সাপ্লাই", place:"চট্টগ্রাম ইপিজেড", salary:"৳১৮,০০০–২২,০০০ / ঘণ্টাভিত্তিক", phone:"01963992073", at:Date.now()-2000000},
+    {id:"j2", title:"কোয়ালিটি ইন্সপেক্টর", company:"আর্টিস্টিক অ্যাপারেলস", place:"চট্টগ্রাম", salary:"৳২৫,০০০–৩২,০০০", phone:"01620311414", at:Date.now()-5000000},
+    {id:"j3", title:"মার্চেন্ডাইজার", company:"বেঙ্গল নিটওয়্যার লিমিটেড", place:"ঢাকা / গাজীপুর", salary:"৳৩৫,০০০–৫০,০০০", phone:"01963992073", at:Date.now()-8000000}
+  ],
+  inquiries: []
+};
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    var parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+}
+var S = loadState();
+function persist() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+  } catch (e) {
+    toast(T("স্টোরেজ পূর্ণ! কিছু পুরনো ছবি বা পোস্ট মুছুন।", "Storage full! Remove some old images or posts."));
+  }
+}
+
+var lang = localStorage.getItem("gh-lang") || "bn";
+var tab = "t_prod";
+var cat = "all";
+var ADMIN = sessionStorage.getItem("bunon_admin") === "1";
+var adminTab = "products";
+
+function T(b, e) { return lang === "bn" ? b : e; }
+function $(id) { return document.getElementById(id); }
+function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function toast(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ t.hidden = true; }, 3400); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function cname(en) {
+  var c = S.cats.find(function(x){ return x.en === en; });
+  return c ? c[lang] : en;
+}
+
+/* Image Compression Helper so Multiple Photos Save Smoothly */
+function compressImage(file) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 900;
+        var scale = img.width > maxW ? maxW / img.width : 1;
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderSettingsToUI() {
+  var st = S.settings;
+  $("brandTitle").innerHTML = st.brandMain + " <b>" + st.brandHighlight + "</b>";
+  $("ftBrand").textContent = st.brandMain + " " + st.brandHighlight;
+  $("heroTitle").textContent = T(st.heroBn, st.heroEn);
+  $("heroSub").textContent = T(st.heroSubBn, st.heroSubEn);
+  $("st1").textContent = st.stat1;
+  $("st2").textContent = st.stat2;
+  $("st3").textContent = st.stat3;
+
+  var plans = [
+    {name: T("ফ্রি", "Free"), price: st.priceFree, hot: false, btn: D[lang].start, cls: "", feats: T(["প্রোফাইল ও ৫টি পণ্য","একাধিক ছবি আপলোড","মাসে ৫টি কোটেশন","চাকরির পোস্ট দেখা"],["Profile & 5 products","Multi-photo upload","5 quotes/month","Browse jobs"])},
+    {name: T("প্রিমিয়াম", "Premium"), price: st.pricePro, hot: true, btn: D[lang].go_p, cls: "primary", feats: T(["আনলিমিটেড পণ্য ও ছবি","সার্চে উপরে দেখা যাবে","যাচাইকৃত ব্যাজ (Verified)","আন্তর্জাতিক ক্রেতার তালিকা"],["Unlimited products & photos","Top search placement","Verified badge","Global buyer directory"])},
+    {name: T("এন্টারপ্রাইজ", "Enterprise"), price: st.priceEnt, hot: false, btn: D[lang].go_p, cls: "dark", feats: T(["প্রিমিয়ামের সব সুবিধা","নিজস্ব অ্যাকাউন্ট ম্যানেজার","ফিচার্ড হোম ব্যানার","মাল্টি-ইউজার টিম অ্যাকাউন্ট"],["Everything in Premium","Dedicated account manager","Featured home banner","Multi-user team accounts"])}
+  ];
+  var pw = $("planList"); pw.textContent = "";
+  plans.forEach(function(pl) {
+    var box = h("div", "plan" + (pl.hot ? " hot" : ""));
+    if (pl.hot) box.appendChild(h("span", "tag", D[lang].pop));
+    box.appendChild(h("h3", "", pl.name));
+    var pr = h("div", "price", pl.price);
+    pr.appendChild(h("small", "", D[lang].mo));
+    box.appendChild(pr);
+    var ul = h("ul");
+    pl.feats.forEach(function(f){ ul.appendChild(h("li", "", f)); });
+    box.appendChild(ul);
+    var b = h("button", pl.cls, pl.btn);
+    b.onclick = function(){ openPlanForm(pl.name); };
+    box.appendChild(b);
+    pw.appendChild(box);
+  });
+
+  var cg = $("contactGrid"); cg.textContent = "";
+  var waNum = st.whatsapp.replace(/[^0-9]/g, "");
+  var cards = [
+    {ico:"📞", t:D[lang].ct_call, v:st.phone, href:"tel:"+st.phone.replace(/[^0-9+]/g,"")},
+    {ico:"💬", t:"WhatsApp", v:st.whatsapp, href:"https://wa.me/"+waNum, ext:true},
+    {ico:"✉️", t:D[lang].ct_mail, v:st.email, href:"mailto:"+st.email},
+    {ico:"📍", t:D[lang].ct_addr, v:T(st.addressBn, st.addressEn)},
+    {ico:"👍", t:D[lang].ct_fb, v:D[lang].ct_fbl, href:st.facebook, ext:true}
+  ];
+  cards.forEach(function(c) {
+    var card = h("div", "card");
+    card.appendChild(h("div", "ico", c.ico));
+    card.appendChild(h("h3", "", c.t));
+    var p = h("p");
+    if (c.href) {
+      var a = h("a", "", c.v); a.href = c.href;
+      if (c.ext) { a.target = "_blank"; a.rel = "noopener"; }
+      p.appendChild(a);
+    } else {
+      p.textContent = c.v;
+    }
+    card.appendChild(p);
+    cg.appendChild(card);
+  });
+}
+
+function renderCats() {
+  var w = $("cats"); w.textContent = "";
+  [{en:"all", bn:"সব", enLabel:"All"}].concat(S.cats).forEach(function(c) {
+    var b = h("button", "chip", c.en === "all" ? T("সব", "All") : c[lang]);
+    b.setAttribute("aria-pressed", cat === c.en);
+    b.onclick = function() { cat = c.en; renderCats(); renderProducts(); };
+    w.appendChild(b);
+  });
+}
+
+function matchQuery(obj) {
+  var q = ($("sq").value || "").trim().toLowerCase();
+  if (!q) return true;
+  return JSON.stringify(obj).toLowerCase().indexOf(q) > -1;
+}
+
+function renderProducts() {
+  var w = $("plist"); w.textContent = "";
+  var list = S.products.slice().sort(function(a, b) {
+    if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
+    return (b.at || 0) - (a.at || 0);
+  }).filter(function(p) {
+    return (cat === "all" || p.cat === cat) && matchQuery(p);
+  });
+
+  if (!list.length) {
+    w.appendChild(h("p", "sub", T("কোনো পণ্য পাওয়া যায়নি। নতুন পণ্য যোগ করুন!", "No products found. Add a new product!")));
+    return;
+  }
+
+  list.forEach(function(p) {
+    var card = h("div", "card");
+    var imgs = Array.isArray(p.imgs) ? p.imgs : (p.img ? [p.img] : []);
+
+    if (imgs.length) {
+      var media = h("div", "p-media");
+      var mainImg = h("img");
+      mainImg.src = imgs[0];
+      mainImg.alt = p.name;
+      media.appendChild(mainImg);
+      if (imgs.length > 1) {
+        media.appendChild(h("span", "img-count", "📷 " + imgs.length + T("টি ছবি", " photos")));
+      }
+      media.onclick = function() { openProductGallery(p, 0); };
+      card.appendChild(media);
+
+      if (imgs.length > 1) {
+        var strip = h("div", "thumbs-mini");
+        imgs.forEach(function(src, idx) {
+          var th = h("img");
+          th.src = src;
+          if (idx === 0) th.className = "active";
+          th.onclick = function(ev) {
+            ev.stopPropagation();
+            mainImg.src = src;
+            strip.querySelectorAll("img").forEach(function(x){ x.classList.remove("active"); });
+            th.classList.add("active");
+          };
+          strip.appendChild(th);
+        });
+        card.appendChild(strip);
+      }
+    }
+
+    var titleRow = h("div", "", "");
+    titleRow.style.cssText = "display:flex;align-items:center;gap:6px;flex-wrap:wrap";
+    var ti = h("h3", "", p.name);
+    ti.style.cursor = "pointer";
+    ti.onclick = function(){ openProductGallery(p, 0); };
+    titleRow.appendChild(ti);
+    if (p.verified) titleRow.appendChild(h("span", "badge-v", "✓ Verified"));
+    if (p.featured) titleRow.appendChild(h("span", "badge-v", "⭐ Top"));
+    card.appendChild(titleRow);
+
+    card.appendChild(h("p", "meta", cname(p.cat) + " · " + p.company));
+    if (p.price || p.moq) {
+      card.appendChild(h("div", "price-tag", [p.price, p.moq ? ("MOQ: " + p.moq) : ""].filter(Boolean).join(" · ")));
+    }
+    if (p.desc) card.appendChild(h("p", "", p.desc));
+
+    var acts = h("div", "acts");
+    var qBtn = h("button", "dark sm", T("কোটেশন চান", "Get quote"));
+    qBtn.onclick = function(){ openQuoteForm(p); };
+    acts.appendChild(qBtn);
+
+    if (p.phone) {
+      var ph = p.phone.replace(/[^0-9]/g, "");
+      if (ph[0] === "0") ph = "88" + ph;
+      var wa = h("a", "btn sm", "WhatsApp");
+      wa.href = "https://wa.me/" + ph + "?text=" + encodeURIComponent("আসসালামু আলাইকুম, Bunon GarmentsHub-এ আপনার পণ্য দেখে যোগাযোগ করছি: " + p.name);
+      wa.target = "_blank"; wa.rel = "noopener";
+      acts.appendChild(wa);
+    }
+    if (ADMIN) {
+      var ed = h("button", "ghost sm", T("এডিট", "Edit"));
+      ed.onclick = function(){ openProductModal(p); };
+      acts.appendChild(ed);
+    }
+    card.appendChild(acts);
+    w.appendChild(card);
+  });
+}
+
+function renderJobs() {
+  var w = $("jlist"); w.textContent = "";
+  var list = S.jobs.filter(matchQuery);
+  if (!list.length) {
+    w.appendChild(h("p", "sub", T("এখনো কোনো চাকরি নেই।", "No jobs posted yet.")));
+    return;
+  }
+  list.forEach(function(j) {
+    var row = h("div", "job");
+    var info = h("div", "job-info");
+    info.appendChild(h("strong", "", j.title + " — " + j.company));
+    info.appendChild(h("span", "", [j.place, j.salary].filter(Boolean).join(" · ")));
+    row.appendChild(info);
+
+    var acts = h("div", "acts"); acts.style.paddingTop = "0";
+    var ap = h("button", "dark sm", D[lang].apply);
+    ap.onclick = function(){ openApplyForm(j); };
+    acts.appendChild(ap);
+    if (ADMIN) {
+      var ed = h("button", "ghost sm", T("এডিট", "Edit"));
+      ed.onclick = function(){ openJobModal(j); };
+      acts.appendChild(ed);
+    }
+    row.appendChild(acts);
+    w.appendChild(row);
+  });
+}
+
+/* Multi-Image Product Create & Edit Modal */
+function openProductModal(existing) {
+  var d = $("dlg"), f = $("frm"); f.textContent = "";
+  var isEdit = !!existing;
+  var currentImgs = existing && Array.isArray(existing.imgs) ? existing.imgs.slice() : [];
+
+  f.appendChild(h("h3", "", isEdit ? T("পণ্য এডিট করুন", "Edit Product") : T("নতুন পণ্য পোস্ট করুন (একাধিক ছবি সহ)", "Post New Product (Multiple Photos)")));
+
+  function addInput(label, name, val, req, type) {
+    var l = h("label", "", label);
+    var inp = type === "area" ? h("textarea") : h("input");
+    if (type && type !== "area") inp.type = type;
+    inp.name = name; inp.value = val || ""; inp.required = !!req;
+    l.appendChild(inp); f.appendChild(l);
+    return inp;
+  }
+
+  addInput(T("পণ্যের নাম *", "Product Name *"), "name", existing && existing.name, true);
+
+  var lCat = h("label", "", T("ক্যাটাগরি", "Category"));
+  var sel = h("select"); sel.name = "cat";
+  S.cats.forEach(function(c) {
+    var op = h("option", "", c[lang]); op.value = c.en;
+    if (existing && existing.cat === c.en) op.selected = true;
+    sel.appendChild(op);
+  });
+  lCat.appendChild(sel); f.appendChild(lCat);
+
+  addInput(T("দাম (যেমন: ৳২৫০ / পিস)", "Price"), "price", existing && existing.price);
+  addInput(T("ন্যূনতম অর্ডার (MOQ)", "Minimum Order"), "moq", existing && existing.moq);
+  addInput(T("কোম্পানি বা কারখানার নাম *", "Company / Factory Name *"), "company", existing && existing.company, true);
+  addInput(T("ফোন / WhatsApp নম্বর *", "Phone / WhatsApp *"), "phone", existing && existing.phone, true);
+  addInput(T("পণ্যের বিস্তারিত বিবরণ", "Description"), "desc", existing && existing.desc, false, "area");
+
+  /* Multi-Photo Picker + Preview */
+  var lImg = h("label", "", T("পণ্যের একাধিক ছবি যোগ করুন (সর্বোচ্চ ৬টি ছবি)", "Add Multiple Photos (Up to 6 photos)"));
+  var fileInp = h("input");
+  fileInp.type = "file"; fileInp.accept = "image/*"; fileInp.multiple = true;
+  lImg.appendChild(fileInp);
+  f.appendChild(lImg);
+
+  var prevGrid = h("div", "preview-grid");
+  f.appendChild(prevGrid);
+
+  function redrawPreviews() {
+    prevGrid.textContent = "";
+    currentImgs.forEach(function(src, idx) {
+      var box = h("div", "prev-item");
+      var im = h("img"); im.src = src;
+      var rm = h("button", "", "✕"); rm.type = "button";
+      rm.onclick = function() { currentImgs.splice(idx, 1); redrawPreviews(); };
+      box.append(im, rm);
+      prevGrid.appendChild(box);
+    });
+  }
+  redrawPreviews();
+
+  fileInp.onchange = async function() {
+    var files = Array.from(fileInp.files || []);
+    for (var i = 0; i < files.length; i++) {
+      if (currentImgs.length >= 6) {
+        toast(T("সর্বোচ্চ ৬টি ছবি যোগ করা যাবে", "Maximum 6 photos allowed"));
+        break;
+      }
+      try {
+        var compressed = await compressImage(files[i]);
+        currentImgs.push(compressed);
+      } catch (e) {}
+    }
+    fileInp.value = "";
+    redrawPreviews();
+  };
+
+  var acts = h("div", "acts");
+  var cancel = h("button", "ghost", T("বাতিল", "Cancel")); cancel.type = "button"; cancel.onclick = function(){ d.close(); };
+  var saveBtn = h("button", "primary", isEdit ? T("আপডেট করুন", "Update") : T("পাবলিশ করুন", "Publish")); saveBtn.type = "submit";
+  acts.append(cancel, saveBtn); f.appendChild(acts);
+
+  f.onsubmit = function(e) {
+    e.preventDefault();
+    var payload = {
+      id: isEdit ? existing.id : uid(),
+      name: f.elements.name.value.trim(),
+      cat: f.elements.cat.value,
+      price: f.elements.price.value.trim(),
+      moq: f.elements.moq.value.trim(),
+      company: f.elements.company.value.trim(),
+      phone: f.elements.phone.value.trim(),
+      desc: f.elements.desc.value.trim(),
+      imgs: currentImgs,
+      verified: isEdit ? !!existing.verified : false,
+      featured: isEdit ? !!existing.featured : false,
+      at: isEdit ? existing.at : Date.now()
+    };
+    if (isEdit) {
+      var idx = S.products.findIndex(function(x){ return x.id === existing.id; });
+      if (idx > -1) S.products[idx] = payload;
+    } else {
+      S.products.unshift(payload);
+    }
+    persist(); renderAll(); d.close();
+    toast(isEdit ? T("পণ্য আপডেট হয়েছে", "Product updated") : T("পণ্য সফলভাবে পাবলিশ হয়েছে!", "Product published!"));
+  };
+  d.showModal();
+}
+
+/* Full Multi-Image Gallery Viewer */
+function openProductGallery(p, startIdx) {
+  var d = $("dlg"), f = $("frm"); f.textContent = ""; f.onsubmit = null;
+  var imgs = Array.isArray(p.imgs) ? p.imgs : [];
+  f.appendChild(h("h3", "", p.name + (p.verified ? " ✅" : "")));
+
+  if (imgs.length) {
+    var main = h("img", "gallery-main");
+    main.src = imgs[startIdx || 0];
+    f.appendChild(main);
+
+    if (imgs.length > 1) {
+      var strip = h("div", "gallery-strip");
+      imgs.forEach(function(src, i) {
+        var th = h("img"); th.src = src;
+        if (i === (startIdx || 0)) th.className = "active";
+        th.onclick = function() {
+          main.src = src;
+          strip.querySelectorAll("img").forEach(function(x){ x.classList.remove("active"); });
+          th.classList.add("active");
+        };
+        strip.appendChild(th);
+      });
+      f.appendChild(strip);
+    }
+  }
+
+  f.appendChild(h("p", "meta", cname(p.cat) + " · " + p.company));
+  if (p.price || p.moq) f.appendChild(h("div", "price-tag", [p.price, p.moq ? "MOQ: "+p.moq : ""].filter(Boolean).join(" · ")));
+  if (p.desc) f.appendChild(h("p", "", p.desc));
+
+  var acts = h("div", "acts");
+  var qBtn = h("button", "dark", T("কোটেশন চান", "Get Quote"));
+  qBtn.onclick = function(){ openQuoteForm(p); };
+  acts.appendChild(qBtn);
+
+  if (p.phone) {
+    var ph = p.phone.replace(/[^0-9]/g, ""); if (ph[0] === "0") ph = "88" + ph;
+    var wa = h("a", "btn primary", "WhatsApp");
+    wa.href = "https://wa.me/" + ph; wa.target = "_blank"; wa.rel = "noopener";
+    acts.appendChild(wa);
+  }
+  var cl = h("button", "ghost", T("বন্ধ করুন", "Close")); cl.type = "button"; cl.onclick = function(){ d.close(); };
+  acts.appendChild(cl);
+  f.appendChild(acts);
+  d.showModal();
+}
+
+function openJobModal(existing) {
+  var d = $("dlg"), f = $("frm"); f.textContent = "";
+  var isEdit = !!existing;
+  f.appendChild(h("h3", "", isEdit ? T("চাকরি এডিট করুন", "Edit Job") : T("নতুন চাকরির পোস্ট দিন", "Post a Job")));
+  [["title", T("পদের নাম *", "Job Title *"), true], ["company", T("কোম্পানি *", "Company *"), true], ["place", T("লোকেশন *", "Location *"), true], ["salary", T("বেতন", "Salary"), false], ["phone", T("যোগাযোগ নম্বর *", "Contact Phone *"), true]].forEach(function(fld) {
+    var l = h("label", "", fld[1]);
+    var i = h("input"); i.name = fld[0]; i.required = fld[2]; i.value = existing ? (existing[fld[0]] || "") : "";
+    l.appendChild(i); f.appendChild(l);
+  });
+  var acts = h("div", "acts");
+  var c = h("button", "ghost", T("বাতিল", "Cancel")); c.type = "button"; c.onclick = function(){ d.close(); };
+  var s = h("button", "primary", T("সংরক্ষণ করুন", "Save")); s.type = "submit";
+  acts.append(c, s); f.appendChild(acts);
+  f.onsubmit = function(e) {
+    e.preventDefault();
+    var item = {
+      id: isEdit ? existing.id : uid(),
+      title: f.elements.title.value.trim(),
+      company: f.elements.company.value.trim(),
+      place: f.elements.place.value.trim(),
+      salary: f.elements.salary.value.trim(),
+      phone: f.elements.phone.value.trim(),
+      at: isEdit ? existing.at : Date.now()
+    };
+    if (isEdit) {
+      var idx = S.jobs.findIndex(function(x){ return x.id === existing.id; });
+      if (idx > -1) S.jobs[idx] = item;
+    } else {
+      S.jobs.unshift(item);
+    }
+    persist(); renderAll(); d.close(); toast(T("চাকরি সংরক্ষিত হয়েছে", "Job saved"));
+  };
+  d.showModal();
+}
+
+function openQuoteForm(p) {
+  simpleInquiry(T("কোটেশন অনুরোধ: ", "Request Quote: ") + p.name, "Quote", p.name, [
+    ["name", T("আপনার নাম *", "Your Name *"), true],
+    ["phone", T("ফোন / WhatsApp *", "Phone / WhatsApp *"), true],
+    ["qty", T("পরিমাণ *", "Quantity *"), true],
+    ["note", T("বিস্তারিত", "Details"), false, "area"]
+  ]);
+}
+function openApplyForm(j) {
+  simpleInquiry(T("চাকরির আবেদন: ", "Job Application: ") + j.title, "Job Apply", j.title, [
+    ["name", T("আপনার নাম *", "Your Name *"), true],
+    ["phone", T("ফোন নম্বর *", "Phone *"), true],
+    ["qty", T("অভিজ্ঞতা ও পদ", "Experience"), false],
+    ["note", T("ঠিকানা বা মন্তব্য", "Address / Note"), false, "area"]
+  ]);
+}
+function openPlanForm(planName) {
+  simpleInquiry(T("মেম্বারশিপ অনুরোধ: ", "Membership Request: ") + planName, "Membership", planName, [
+    ["name", T("আপনার নাম *", "Your Name *"), true],
+    ["phone", T("ফোন / WhatsApp *", "Phone / WhatsApp *"), true],
+    ["qty", T("কোম্পানির নাম", "Company Name"), false],
+    ["note", T("প্রয়োজনীয়তা", "Requirements"), false, "area"]
+  ]);
+}
+function simpleInquiry(title, type, target, fields) {
+  var d = $("dlg"), f = $("frm"); f.textContent = "";
+  f.appendChild(h("h3", "", title));
+  fields.forEach(function(fld) {
+    var l = h("label", "", fld[1]);
+    var i = fld[3] === "area" ? h("textarea") : h("input");
+    i.name = fld[0]; i.required = !!fld[2];
+    l.appendChild(i); f.appendChild(l);
+  });
+  var acts = h("div", "acts");
+  var c = h("button", "ghost", T("বাতিল", "Cancel")); c.type = "button"; c.onclick = function(){ d.close(); };
+  var s = h("button", "primary", T("জমা দিন", "Submit")); s.type = "submit";
+  acts.append(c, s); f.appendChild(acts);
+  f.onsubmit = function(e) {
+    e.preventDefault();
+    S.inquiries.unshift({
+      id: uid(),
+      type: type,
+      item: target,
+      name: f.elements.name.value.trim(),
+      phone: f.elements.phone.value.trim(),
+      qty: f.elements.qty ? f.elements.qty.value.trim() : "",
+      note: f.elements.note ? f.elements.note.value.trim() : "",
+      status: "New",
+      at: Date.now()
+    });
+    persist(); renderAdmin(); d.close();
+    toast(T("আপনার অনুরোধ জমা হয়েছে!", "Your request has been submitted!"));
+  };
+  d.showModal();
+}
+
+/* Complete Admin Control Panel */
+function openAdminAuth() {
+  if (ADMIN) {
+    $("admin").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  var d = $("dlg"), f = $("frm"); f.textContent = "";
+  f.appendChild(h("h3", "", "🔐 " + T("অ্যাডমিন লগইন", "Admin Login")));
+  var pHint = h("p", "meta", T("ডিফল্ট পাসওয়ার্ড: bunon2026 (লগইন করে পরিবর্তন করতে পারবেন)", "Default password: bunon2026 (changeable after login)"));
+  f.appendChild(pHint);
+  var l = h("label", "", T("পাসওয়ার্ড দিন", "Enter Password"));
+  var inp = h("input"); inp.type = "password"; inp.required = true; inp.placeholder = "bunon2026";
+  l.appendChild(inp); f.appendChild(l);
+  var acts = h("div", "acts");
+  var c = h("button", "ghost", T("বাতিল", "Cancel")); c.type = "button"; c.onclick = function(){ d.close(); };
+  var s = h("button", "dark", T("লগইন", "Login")); s.type = "submit";
+  acts.append(c, s); f.appendChild(acts);
+  f.onsubmit = function(e) {
+    e.preventDefault();
+    if (inp.value === S.adminPass) {
+      ADMIN = true;
+      sessionStorage.setItem("bunon_admin", "1");
+      d.close(); renderAll();
+      toast(T("অ্যাডমিন প্যানেল আনলক হয়েছে", "Admin panel unlocked"));
+      $("admin").scrollIntoView({behavior:"smooth"});
+    } else {
+      toast(T("ভুল পাসওয়ার্ড!", "Incorrect password!"));
+    }
+  };
+  d.showModal();
+}
+
+function renderAdmin() {
+  $("adminToggleBtn").textContent = ADMIN ? ("⚙️ " + T("অ্যাডমিন প্যানেল", "Admin Panel")) : ("🔐 " + T("অ্যাডমিন", "Admin"));
+  $("admin").hidden = !ADMIN;
+  if (!ADMIN) return;
+
+  $("exportJsonBtn").textContent = T("ব্যাকআপ (JSON)", "Backup (JSON)");
+  $("acsv").textContent = T("CSV ডাউনলোড", "Download CSV");
+  $("logoutAdminBtn").textContent = T("লগআউট", "Logout");
+
+  var kpis = $("adminKpis"); kpis.textContent = "";
+  [
+    [S.products.length, T("মোট পণ্য", "Total Products")],
+    [S.jobs.length, T("চলমান চাকরি", "Active Jobs")],
+    [S.inquiries.length, T("কোটেশন ও আবেদন", "Inquiries & Apps")],
+    [S.cats.length, T("ক্যাটাগরি", "Categories")]
+  ].forEach(function(k) {
+    var box = h("div", "kpi");
+    box.appendChild(h("b", "", k[0]));
+    box.appendChild(h("span", "meta", k[1]));
+    kpis.appendChild(box);
+  });
+
+  var tabNames = {
+    products: T("পণ্য ও ছবি ম্যানেজ (" + S.products.length + ")", "Products & Photos (" + S.products.length + ")"),
+    jobs: T("চাকরি ম্যানেজ (" + S.jobs.length + ")", "Jobs (" + S.jobs.length + ")"),
+    inquiries: T("কোটেশন ও আবেদন (" + S.inquiries.length + ")", "Inquiries (" + S.inquiries.length + ")"),
+    categories: T("ক্যাটাগরি এডিট", "Categories"),
+    settings: T("সাইট সেটিংস ও পাসওয়ার্ড", "Site Settings & Password")
+  };
+  document.querySelectorAll("#adminTabs button").forEach(function(b) {
+    var k = b.dataset.atab;
+    b.textContent = tabNames[k];
+    b.setAttribute("aria-selected", adminTab === k);
+    b.onclick = function() { adminTab = k; renderAdmin(); };
+  });
+
+  var body = $("adminBody"); body.textContent = "";
+
+  if (adminTab === "products") {
+    var topBar = h("div", "", ""); topBar.style.marginBottom = "14px";
+    var addNew = h("button", "primary", "+ " + T("নতুন পণ্য যোগ করুন", "Add New Product"));
+    addNew.onclick = function(){ openProductModal(null); };
+    topBar.appendChild(addNew);
+    body.appendChild(topBar);
+
+    var list = h("div", "admin-grid");
+    S.products.forEach(function(p) {
+      var row = h("div", "admin-item");
+      var main = h("div", "admin-item-main");
+      var imgCount = (p.imgs && p.imgs.length) || 0;
+      main.appendChild(h("strong", "", p.name + (p.verified ? " ✅" : "") + (p.featured ? " ⭐" : "")));
+      main.appendChild(h("div", "meta", cname(p.cat) + " · " + p.company + " · " + (p.price || "-") + " · 📷 " + imgCount + T("টি ছবি", " photos")));
+      row.appendChild(main);
+
+      var acts = h("div", "admin-item-acts");
+      var ed = h("button", "dark sm", T("এডিট / ছবি বদলান", "Edit / Photos"));
+      ed.onclick = function(){ openProductModal(p); };
+
+      var vf = h("button", "ghost sm", p.verified ? T("আনভেরিফাই", "Unverify") : T("✓ ভেরিফাই", "✓ Verify"));
+      vf.onclick = function(){ p.verified = !p.verified; persist(); renderAll(); };
+
+      var ft = h("button", "ghost sm", p.featured ? T("টপ সরান", "Unpin") : T("⭐ টপ লিস্ট", "⭐ Pin Top"));
+      ft.onclick = function(){ p.featured = !p.featured; persist(); renderAll(); };
+
+      var dl = h("button", "danger sm", T("মুছুন", "Delete"));
+      dl.onclick = function(){ S.products = S.products.filter(function(x){ return x.id !== p.id; }); persist(); renderAll(); toast(T("পণ্য মুছে ফেলা হয়েছে", "Deleted")); };
+
+      acts.append(ed, vf, ft, dl);
+      row.appendChild(acts);
+      list.appendChild(row);
+    });
+    body.appendChild(list);
+  }
+
+  if (adminTab === "jobs") {
+    var topJ = h("div", "", ""); topJ.style.marginBottom = "14px";
+    var addJ = h("button", "primary", "+ " + T("নতুন চাকরি যোগ করুন", "Add New Job"));
+    addJ.onclick = function(){ openJobModal(null); };
+    topJ.appendChild(addJ); body.appendChild(topJ);
+
+    var jGrid = h("div", "admin-grid");
+    S.jobs.forEach(function(j) {
+      var row = h("div", "admin-item");
+      var main = h("div", "admin-item-main");
+      main.appendChild(h("strong", "", j.title + " — " + j.company));
+      main.appendChild(h("div", "meta", [j.place, j.salary, j.phone].filter(Boolean).join(" · ")));
+      row.appendChild(main);
+
+      var acts = h("div", "admin-item-acts");
+      var ed = h("button", "dark sm", T("এডিট", "Edit"));
+      ed.onclick = function(){ openJobModal(j); };
+      var dl = h("button", "danger sm", T("মুছুন", "Delete"));
+      dl.onclick = function(){ S.jobs = S.jobs.filter(function(x){ return x.id !== j.id; }); persist(); renderAll(); };
+      acts.append(ed, dl);
+      row.appendChild(acts);
+      jGrid.appendChild(row);
+    });
+    body.appendChild(jGrid);
+  }
+
+  if (adminTab === "inquiries") {
+    if (!S.inquiries.length) {
+      body.appendChild(h("p", "sub", T("এখনো কোনো কোটেশন বা চাকরির আবেদন আসেনি।", "No inquiries or applications yet.")));
+      return;
+    }
+    var iGrid = h("div", "admin-grid");
+    S.inquiries.forEach(function(iq) {
+      var row = h("div", "admin-item");
+      var main = h("div", "admin-item-main");
+      main.appendChild(h("strong", "", "[" + iq.type + "] " + iq.item + " — " + iq.name));
+      main.appendChild(h("div", "meta", [iq.phone, iq.qty, iq.note, new Date(iq.at).toLocaleString()].filter(Boolean).join(" · ")));
+      row.appendChild(main);
+
+      var acts = h("div", "admin-item-acts");
+      var ph = (iq.phone || "").replace(/[^0-9]/g, ""); if (ph[0] === "0") ph = "88" + ph;
+      if (ph) {
+        var wa = h("a", "btn primary sm", "WhatsApp");
+        wa.href = "https://wa.me/" + ph; wa.target = "_blank"; wa.rel = "noopener";
+        acts.appendChild(wa);
+      }
+      var dl = h("button", "danger sm", T("মুছুন", "Delete"));
+      dl.onclick = function(){ S.inquiries = S.inquiries.filter(function(x){ return x.id !== iq.id; }); persist(); renderAdmin(); };
+      acts.appendChild(dl);
+      row.appendChild(acts);
+      iGrid.appendChild(row);
+    });
+    body.appendChild(iGrid);
+  }
+
+  if (adminTab === "categories") {
+    var cForm = h("form", "card"); cForm.style.maxWidth = "520px"; cForm.style.marginBottom = "16px";
+    cForm.appendChild(h("h3", "", T("নতুন ক্যাটাগরি যোগ করুন", "Add Category")));
+    var l1 = h("label", "", T("বাংলা নাম", "Bangla Name")); var i1 = h("input"); i1.required = true; l1.appendChild(i1);
+    var l2 = h("label", "", T("ইংরেজি নাম", "English Name")); var i2 = h("input"); i2.required = true; l2.appendChild(i2);
+    var bAdd = h("button", "primary", T("যোগ করুন", "Add")); bAdd.type = "submit"; bAdd.style.marginTop = "10px";
+    cForm.append(l1, l2, bAdd);
+    cForm.onsubmit = function(e) {
+      e.preventDefault();
+      S.cats.push({bn: i1.value.trim(), en: i2.value.trim()});
+      persist(); renderAll(); toast(T("ক্যাটাগরি যোগ হয়েছে", "Category added"));
+    };
+    body.appendChild(cForm);
+
+    var cList = h("div", "chips");
+    S.cats.forEach(function(c, idx) {
+      var chip = h("span", "chip", c.bn + " / " + c.en + " ");
+      var x = h("button", "danger sm", "✕"); x.style.padding = "1px 6px"; x.style.marginLeft = "6px";
+      x.onclick = function(){ S.cats.splice(idx, 1); persist(); renderAll(); };
+      chip.appendChild(x);
+      cList.appendChild(chip);
+    });
+    body.appendChild(cList);
+  }
+
+  if (adminTab === "settings") {
+
+    var hostBox = h("div", "card");
+    hostBox.style.cssText = "margin-bottom:18px;border:1.5px solid var(--tape);background:var(--surface)";
+    hostBox.appendChild(h("h3", "", "🌐 " + T("ফ্রি ডোমেইন ও হোস্টিংয়ে সাইট লাইভ (পাবলিশ) করুন", "Publish Live with Free Domain & Hosting")));
+    hostBox.appendChild(h("p", "meta", T(
+      "এই index.html ফাইলটি সম্পূর্ণ স্ট্যান্ডঅ্যালোন। নিচের যেকোনো ফ্রি হোস্টিংয়ে আপলোড করলেই একটি ফ্রি সাব-ডোমেইন (যেমন: bunon-garmentshub.netlify.app) ও SSL সহ লাইভ হয়ে যাবে:",
+      "This index.html file is 100% standalone. Upload it to any free host below to get a free domain & SSL immediately:"
+    )));
+    var hRow = h("div", "acts");
+    [
+      ["🚀 Netlify Drop (সবচেয়ে সহজ)", "https://app.netlify.com/drop"],
+      ["▲ Vercel Free", "https://vercel.com/new"],
+      ["🐙 GitHub Pages", "https://pages.github.com/"]
+    ].forEach(function(item){
+      var a = h("a", "btn primary sm", item[0]);
+      a.href = item[1]; a.target = "_blank"; a.rel = "noopener";
+      hRow.appendChild(a);
+    });
+    var dlSelf = h("button", "dark sm", "⬇️ " + T("লাইভ index.html ডাউনলোড করুন", "Download Live index.html"));
+    dlSelf.type = "button";
+    dlSelf.onclick = function() {
+      var docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([docHtml], {type:"text/html;charset=utf-8"}));
+      a.download = "index.html";
+      a.click();
+      toast(T("আপনার বর্তমান সব এডিটসহ index.html ডাউনলোড হয়েছে!", "Downloaded index.html with all your edits!"));
+    };
+    hRow.appendChild(dlSelf);
+    hostBox.appendChild(hRow);
+    body.appendChild(hostBox);
+
+    var sf = h("form", "card"); sf.style.maxWidth = "680px";
+    sf.appendChild(h("h3", "", T("ওয়েবসাইটের সব তথ্য এডিট করুন", "Edit All Website Settings")));
+    var fields = [
+      ["brandMain", "Brand First Word"],
+      ["brandHighlight", "Brand Highlight Word"],
+      ["heroBn", "হিরো শিরোনাম (বাংলা)"],
+      ["heroEn", "Hero Title (English)"],
+      ["heroSubBn", "হিরো বিবরণ (বাংলা)"],
+      ["heroSubEn", "Hero Subtitle (English)"],
+      ["stat1", "পরিসংখ্যান ১ (কারখানা)"],
+      ["stat2", "পরিসংখ্যান ২ (দেশ)"],
+      ["stat3", "পরিসংখ্যান ৩ (অর্ডার)"],
+      ["phone", "ফোন নম্বর"],
+      ["whatsapp", "WhatsApp নম্বর"],
+      ["email", "ইমেইল"],
+      ["addressBn", "অফিস ঠিকানা (বাংলা)"],
+      ["addressEn", "Office Address (English)"],
+      ["facebook", "ফেসবুক পেজ লিংক"],
+      ["priceFree", "ফ্রি প্ল্যান দাম"],
+      ["pricePro", "প্রিমিয়াম প্ল্যান দাম"],
+      ["priceEnt", "এন্টারপ্রাইজ প্ল্যান দাম"],
+      ["adminPass", "নতুন অ্যাডমিন পাসওয়ার্ড"]
+    ];
+    fields.forEach(function(fld) {
+      var l = h("label", "", fld[1]);
+      var inp = h("input");
+      inp.name = fld[0];
+      inp.value = fld[0] === "adminPass" ? S.adminPass : (S.settings[fld[0]] || "");
+      l.appendChild(inp);
+      sf.appendChild(l);
+    });
+    var sb = h("button", "primary", T("সব পরিবর্তন সেভ করুন", "Save All Changes"));
+    sb.type = "submit"; sb.style.marginTop = "14px";
+    sf.appendChild(sb);
+    sf.onsubmit = function(e) {
+      e.preventDefault();
+      fields.forEach(function(fld) {
+        if (fld[0] === "adminPass") S.adminPass = sf.elements.adminPass.value.trim() || "bunon2026";
+        else S.settings[fld[0]] = sf.elements[fld[0]].value.trim();
+      });
+      persist(); renderAll();
+      toast(T("সাইটের সব তথ্য আপডেট হয়েছে!", "All website settings updated!"));
+    };
+    body.appendChild(sf);
+  }
+}
+
+/* Built-in Smart Assistant */
+var aiChat = [];
+function openSmartAssistant() {
+  var d = $("dlg"), f = $("frm"); f.textContent = "";
+  f.appendChild(h("h3", "", "🤖 " + T("বুনন স্মার্ট সহকারী", "Bunon Smart Assistant")));
+  var log = h("div", "");
+  log.style.cssText = "max-height:42vh;overflow:auto;background:var(--surface-2);padding:12px;border-radius:12px;white-space:pre-wrap;font-size:.94rem";
+  f.appendChild(log);
+
+  var inp = h("input"); inp.placeholder = T("পণ্য, চাকরি, প্রিমিয়াম বা যোগাযোগ নিয়ে প্রশ্ন লিখুন...", "Ask about products, jobs, pricing or contact...");
+  f.appendChild(inp);
+
+  var acts = h("div", "acts");
+  var c = h("button", "ghost", T("বন্ধ", "Close")); c.type = "button"; c.onclick = function(){ d.close(); };
+  var s = h("button", "primary", T("পাঠান", "Send")); s.type = "submit";
+  acts.append(c, s); f.appendChild(acts);
+
+  function renderLog() {
+    log.textContent = aiChat.length ? aiChat.map(function(m){ return (m.u ? T("আপনি: ", "You: ") : "Bunon AI: ") + m.t; }).join("\n\n")
+      : T("আসসালামু আলাইকুম! আমাদের মার্কেটপ্লেসের পণ্য, চাকরি, মেম্বারশিপ প্ল্যান বা যোগাযোগের তথ্য জানতে প্রশ্ন করুন।", "Hello! Ask me about available products, jobs, membership plans, or contact info.");
+    log.scrollTop = log.scrollHeight;
+  }
+  renderLog();
+
+  f.onsubmit = function(e) {
+    e.preventDefault();
+    var q = inp.value.trim(); if (!q) return;
+    inp.value = ""; aiChat.push({u:true, t:q});
+    var ql = q.toLowerCase(), ans = "";
+    if (ql.indexOf("পণ্য") > -1 || ql.indexOf("product") > -1 || ql.indexOf("দাম") > -1) {
+      ans = T("বর্তমানে মার্কেটপ্লেসে " + S.products.length + "টি পণ্য আছে: ", "Currently " + S.products.length + " products listed: ") +
+            S.products.slice(0,5).map(function(p){ return p.name + " (" + (p.price||"") + ")"; }).join(", ");
+    } else if (ql.indexOf("চাকরি") > -1 || ql.indexOf("job") > -1 || ql.indexOf("অপারেটর") > -1) {
+      ans = T("বর্তমানে " + S.jobs.length + "টি চাকরির পোস্ট চালু আছে: ", "There are " + S.jobs.length + " open jobs: ") +
+            S.jobs.slice(0,5).map(function(j){ return j.title + " - " + j.place; }).join(", ");
+    } else if (ql.indexOf("প্রিমিয়াম") > -1 || ql.indexOf("premium") > -1 || ql.indexOf("প্ল্যান") > -1) {
+      ans = T("আমাদের প্ল্যানসমূহ: ফ্রি (" + S.settings.priceFree + "), প্রিমিয়াম (" + S.settings.pricePro + "/মাস), এন্টারপ্রাইজ (" + S.settings.priceEnt + "/মাস)।",
+              "Our plans: Free (" + S.settings.priceFree + "), Premium (" + S.settings.pricePro + "/mo), Enterprise (" + S.settings.priceEnt + "/mo).");
+    } else {
+      ans = T("সরাসরি যোগাযোগ করুন — ফোন: " + S.settings.phone + ", WhatsApp: " + S.settings.whatsapp + ", ঠিকানা: " + S.settings.addressBn,
+              "Contact us directly — Phone: " + S.settings.phone + ", WhatsApp: " + S.settings.whatsapp + ", Office: " + S.settings.addressEn);
+    }
+    aiChat.push({u:false, t:ans});
+    renderLog();
+  };
+  d.showModal();
+}
+
+function renderAll() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = D[lang][e.dataset.i18n]; });
+  document.querySelectorAll("[data-t]").forEach(function(e){ e.textContent = D[lang][e.dataset.t]; });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang); });
+  $("q").placeholder = D[lang]["ph_" + tab];
+  $("sq").placeholder = T("পণ্য, কোম্পানি বা চাকরি খুঁজুন...", "Search products, companies or jobs...");
+  $("addp").textContent = "+ " + T("পণ্য পোস্ট করুন (একাধিক ছবি)", "Post Product (Multi-Photo)");
+  $("addj").textContent = "+ " + T("চাকরির পোস্ট দিন", "Post a Job");
+  $("aib").textContent = "🤖 " + T("সহকারী", "Assistant");
+  renderSettingsToUI();
+  renderCats();
+  renderProducts();
+  renderJobs();
+  renderAdmin();
+}
+
+/* Event Bindings */
+document.querySelectorAll("[data-lang]").forEach(function(b) {
+  b.onclick = function() { lang = b.dataset.lang; localStorage.setItem("gh-lang", lang); renderAll(); };
+});
+document.querySelectorAll("#tabs button").forEach(function(b) {
+  b.onclick = function() {
+    tab = b.dataset.t;
+    document.querySelectorAll("#tabs button").forEach(function(x){ x.setAttribute("aria-selected", x === b); });
+    $("q").placeholder = D[lang]["ph_" + tab];
+  };
+});
+$("go").onclick = function() {
+  var val = $("q").value.trim();
+  $("sq").value = val;
+  renderProducts(); renderJobs();
+  var target = (tab === "t_work") ? $("jobs") : $("market");
+  target.scrollIntoView({behavior:"smooth"});
+};
+$("sq").oninput = function() { renderProducts(); renderJobs(); };
+$("addp").onclick = function() { openProductModal(null); };
+$("addj").onclick = function() { openJobModal(null); };
+$("adminToggleBtn").onclick = openAdminAuth;
+$("logoutAdminBtn").onclick = function() { ADMIN = false; sessionStorage.removeItem("bunon_admin"); renderAll(); toast(T("অ্যাডমিন লগআউট সম্পন্ন", "Logged out")); };
+$("aib").onclick = openSmartAssistant;
+$("themeBtn").onclick = function() {
+  var cur = document.documentElement.getAttribute("data-theme");
+  var next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+};
+$("acsv").onclick = function() {
+  var rows = [["Type","Item","Name","Phone","Qty/Exp","Note","Date"]].concat(
+    S.inquiries.map(function(x){ return [x.type, x.item, x.name, x.phone, x.qty, x.note, new Date(x.at).toISOString()]; })
+  );
+  var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c||"").replace(/"/g,'""') + '"'; }).join(","); }).join("\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿"+csv], {type:"text/csv"}));
+  a.download = "bunon-garmentshub-inquiries.csv";
+  a.click();
+};
+$("exportJsonBtn").onclick = function() {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"}));
+  a.download = "bunon-garmentshub-backup.json";
+  a.click();
+};
+
+renderAll();
+</script>
+
+
+<script async="" src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="2b323fd8-561d-4404-b9d9-06e7c275aefc" data-app-host="app.netlify.com"></script>
+</body></html>
