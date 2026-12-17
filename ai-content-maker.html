@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI কনটেন্ট মেকার - Global Bazar</title><link rel="stylesheet" href="style.css">
+<style>.box{max-width:560px;margin:12px auto}.out{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;margin-top:12px;white-space:pre-line;line-height:1.7} textarea,input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box} .btn{width:100%}</style></head>
+<body><header><h1>🤖 AI কনটেন্ট মেকার</h1><p><a href="index.html">← হোম</a> | <a href="ai-admin.html">AI অ্যাডমিন</a></p></header>
+<div class="box">
+<h3>তুমি শুধু নাম + দাম দাও, বাকি সব AI বানাবে</h3>
+<input id="name" placeholder="প্রোডাক্ট নাম - যেমন: T9 Trimmer">
+<input id="price" placeholder="দাম - যেমন: 369">
+<input id="old" placeholder="আগের দাম (থাকলে) - যেমন: 699">
+<textarea id="hint" rows="2" placeholder="১ লাইনে কী কাজে লাগে? (না দিলেও চলবে) - যেমন: দাড়ি + চুল কাটা যায়"></textarea>
+<button class="btn" onclick="make()">✨ AI দিয়ে ছবি + ভিডিও + কনটেন্ট বানাও</button>
+<div id="out" class="out" style="display:none"></div>
+<button class="btn" id="copyBtn" style="display:none;margin-top:10px" onclick="copyT()">📋 কনটেন্ট কপি করো</button>
+<p class="small">✅ AI যা বানিয়ে দিবে:<br>1. বাংলা ডিসক্রিপশন<br>2. Facebook / TikTok পোস্টের ক্যাপশন + হ্যাশট্যাগ<br>3. ১৫ সেকেন্ডের ভিডিও অ্যাডের স্ক্রিপ্ট<br>4. AI ছবি বানানোর প্রম্পট<br>5. প্রোডাক্ট পেজের লেখা</p>
+</div>
+<script>
+function make(){
+  var n=document.getElementById('name').value||'এই প্রোডাক্ট';
+  var p=document.getElementById('price').value||'---';
+  var o=document.getElementById('old').value||'';
+  var h=document.getElementById('hint').value||'প্রতিদিনের কাজে লাগে, ব্যবহার করা সহজ';
+  var disc = o ? ('ছাড়ে মাত্র '+p+' টাকা! (আগে '+o+' টাকা)') : ('মাত্র '+p+' টাকায়');
+  var t = '🛍️ '+n+'\n';
+  t += '💰 দাম: '+p+' টাকা '+disc+'\n';
+  t += '🚚 ডেলিভারি: ঢাকা/চট্টগ্রাম ৮০৳, অন্য জেলা ১৩০৳, ক্যাশ অন ডেলিভারি\n';
+  t += '💳 পেমেন্ট: বিকাশ / নগদ / ক্যাশ অন ডেলিভারি\n\n';
+  t += '📌 ডিসক্রিপশন:\n'+n+' - '+h+'। দেখতে প্রিমিয়াম, ব্যবহারে সহজ, টেকসই। বাসায় বসেই অর্ডার করুন, হাতে পেয়ে টাকা দিন।\n\n';
+  t += '📱 Facebook / TikTok ক্যাপশন:\n'+n+' এখন Global Bazar এ! '+disc+' 😍 স্টক শেষ হওয়ার আগেই অর্ডার করো! ইনবক্স করো / ওয়েবসাইট থেকে অর্ডার করো।\n#GlobalBazar #'+n.replace(/\s+/g,'')+' #OnlineShoppingBD #CashOnDelivery\n\n';
+  t += '🎬 ভিডিও অ্যাড স্ক্রিপ্ট (১৫ সেকেন্ড):\n"'+n+' লাগবে? আর দোকানে দৌড়াতে হবে না! '+disc+'। Type-C / সহজ ব্যবহার / প্রিমিয়াম কোয়ালিটি। এখনই অর্ডার করো - Global Bazar!"\n\n';
+  t += '🖼️ AI ছবি বানানোর প্রম্পট:\nPremium e-commerce product photo of '+n+', clean white background, studio lighting, professional online shop photo';
+  var el=document.getElementById('out'); el.style.display=''; el.innerText=t;
+  document.getElementById('copyBtn').style.display='';
+}
+function copyT(){ var t=document.getElementById('out').innerText; navigator.clipboard.writeText(t).then(()=>alert('✅ কপি হয়ে গেছে! Facebook এ পেস্ট করো')); }
+</script></body></html>
