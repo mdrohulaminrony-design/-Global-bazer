@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bazar - গ্লোবাল বাজার</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Hind Siliguri',sans-serif;background:#f6f7fb;color:#111}
+header{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:10}
+.logo{font-size:22px;font-weight:900;cursor:pointer;user-select:none}.logo span{color:#0f7a4d}
+.badge{background:#e7f8ef;color:#0f7a4d;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0f7a4d,#0a4d2e);color:#fff;border-radius:18px;padding:22px}
+.hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:4px 0;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.card .p{padding:12px}.price{font-weight:900;font-size:18px;color:#0f7a4d}
+.btn{display:block;width:100%;padding:11px;border:0;border-radius:10px;background:#0f7a4d;color:#fff;font-weight:800;font-size:15px;margin-top:8px;cursor:pointer}
+.btn2{background:#111}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{padding:10px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
+.tab.on{background:#111;color:#fff}
+.box{background:#fff;border-radius:16px;padding:16px;margin-top:14px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+.small{font-size:13px;color:#555;line-height:1.6}
+.hidden{display:none}
+</style></head>
+<body>
+<header><div class="logo" id="logo">Global <span>Bazar</span></div><div class="badge">FREE অ্যাকাউন্ট • COD আছে</div></header>
+<div class="wrap">
+<div class="hero"><h1>গ্লোবাল বাজার — সবকিছু এক জায়গায়</h1><p>প্রোডাক্ট • MB / মিনিট প্যাক • টিকেট • সার্ভিস • China Bazar</p><p>ডেলিভারি: ঢাকা / চট্টগ্রাম ৮০৳ • অন্য জেলা ১৩০৳ • China ২০০৳ • MB / টিকেট / সার্ভিস ০৳</p><p>অ্যাকাউন্ট খোলা সম্পূর্ণ ফ্রি — ইমেইল অথবা ফোন, যেকোনো একটা দিলেই হবে।</p></div>
+<div class="tabs">
+<button class="tab on" onclick="show('products',this)">প্রোডাক্ট</button>
+<button class="tab" onclick="show('mb',this)">MB / মিনিট</button>
+<button class="tab" onclick="show('ticket',this)">টিকেট</button>
+<button class="tab" onclick="show('service',this)">সার্ভিস</button>
+<button class="tab" onclick="show('china',this)">China Bazar</button>
+<button class="tab" onclick="show('order',this)">অর্ডার / ট্র্যাক</button>
+</div>
+
+<div id="products"><div class="grid" id="plist"></div></div>
+
+<div id="mb" class="hidden"><div class="box"><h3>MB / মিনিট প্যাক — পেমেন্ট আগে, তারপর ডেলিভারি</h3><div id="mblist"></div><p class="small">অর্ডার ID: GB-1024 এর মতো দেওয়া হবে। তোমার ফোন / ইমেইল কাউকে দেখানো হবে না — 01XXX...XXX দেখাবে।</p></div></div>
+
+<div id="ticket" class="hidden"><div class="box"><h3>বাস / ট্রেন / প্লেন টিকেট</h3>
+<label>From</label><input id="from" value="ঢাকা"><label>To</label><input id="to" value="চট্টগ্রাম">
+<label>তারিখ</label><input type="date"><label>যাত্রী</label><select><option>1 জন</option><option>2 জন</option><option>3 জন</option><option>4 জন</option></select>
+<label>ধরন</label><select><option>বাস</option><option>ট্রেন</option><option>প্লেন</option></select>
+<button class="btn" onclick="alert('টিকেট খোঁজা হচ্ছে: '+document.getElementById('from').value+' → '+document.getElementById('to').value)">টিকেট খুঁজুন</button>
+<p class="small">ডেলিভারি চার্জ ০৳ • পেমেন্ট আগে</p></div></div>
+
+<div id="service" class="hidden"><div class="box"><h3>সার্ভিস</h3><div id="slist"></div></div></div>
+
+<div id="china" class="hidden"><div class="box"><h3>China Bazar — আলাদা সেকশন</h3><p class="small">শুধু ছোট নিরাপদ প্রোডাক্ট। চার্জার / ব্যাটারি / হিটার নাই। ডেলিভারি ১৫-২৫ দিন • ৭ দিন চেকিং • ১ অর্ডারে একই প্রোডাক্ট সর্বোচ্চ ৩টি, ১ পার্সেলে সর্বোচ্চ ৫ ধরনের।</p><div id="clist"></div></div></div>
+
+<div id="order" class="hidden"><div class="box"><h3>অর্ডার ট্র্যাক / গেস্ট অর্ডার</h3><input placeholder="নাম"><input placeholder="অর্ডার ID যেমন GB-1024"><button class="btn" onclick="alert('অর্ডার খোঁজা হচ্ছে...')">ট্র্যাক করুন</button><p class="small">গেস্ট অর্ডার: নাম + অর্ডার ID দিলেই হবে। অ্যাকাউন্ট লাগবে না।</p></div></div>
+
+<div class="box"><h3>ডেলিভারি হিসাব</h3><p class="small">ঢাকা / চট্টগ্রাম ৮০৳ • অন্য জেলা ১৩০৳ • China ২০০৳ • MB / টিকেট / সার্ভিস ০৳<br>১ অর্ডার = ১ ডেলিভারি চার্জ। লোকাল + China একসাথে হলে ২টা চার্জ। ওজন বেশি হলে লোকাল +৪০৳ / China +৮০৳ প্রতি অতিরিক্ত ৫০০ গ্রাম।<br>প্রোডাক্টে Cash on Delivery হবে। MB / টিকেটে পেমেন্ট আগে।</p></div>
+
+<div class="box"><h3>নিয়ম / পলিসি</h3><p class="small">Privacy • Terms • Return ৭ দিন • Delivery • Seller Policy • Safe Product<br>Consumer Rights Act 2009 + ICT Act অনুযায়ী। তোমার ফোন / ইমেইল সাইটে কোথাও দেখানো হবে না। যোগাযোগ শুধু ইন-সাইট মেসেজ + অর্ডার ID দিয়ে।<br>সেলার নিজে প্যাকিং করবে। প্রথম ৩ মাস ফ্রি।</p></div>
+</div>
+<script>
+const P=[
+{name:"Sharpener - পেন্সিল শার্পেনার",price:120,img:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=800"},
+{name:"Punching Bag",price:1850,img:"https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800"},
+{name:"Wall Sticker",price:350,img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800"},
+{name:"Bcare Care Box",price:950,img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800"},
+{name:"LED Table Lamp",price:780,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800"},
+{name:"Water Bottle 1L",price:450,img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800"},
+];
+const MB=[["Grameenphone 5GB - 30 দিন",199],["Robi 10GB + 100 মিনিট",299],["Banglalink 3GB",129],["Airtel 200 মিনিট",149]];
+const SV=[["মোবাইল রিচার্জ",0],["বিদ্যুৎ / গ্যাস বিল",0],["ফর্ম ফিলাপ",50],["প্রিন্ট সার্ভিস",20],["FB Boost",500]];
+const CH=[["Mini Fan - China",650],["Phone Stand - China",320],["LED Strip Light - China",480]];
+function show(id,el){['products','mb','ticket','service','china','order'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+document.getElementById('plist').innerHTML=P.map(p=>`<div class="card"><img src="${p.img}"><div class="p"><b>${p.name}</b><div class="price">${p.price}৳</div><div class="small">COD আছে • ৫+ ছবি • ভিডিও শুধু ফিজিক্যাল প্রোডাক্টে</div><button class="btn" onclick="alert('কার্টে যোগ হয়েছে: ${p.name}')">কার্টে যোগ করুন</button></div></div>`).join('');
+document.getElementById('mblist').innerHTML=MB.map(m=>`<p><b>${m[0]}</b> — ${m[1]}৳ <button class="btn" onclick="alert('MB প্যাক অর্ডার: ${m[0]}')">অর্ডার করুন</button></p>`).join('');
+document.getElementById('slist').innerHTML=SV.map(s=>`<p><b>${s[0]}</b> — ${s[1]}৳ <button class="btn" onclick="alert('সার্ভিস অর্ডার: ${s[0]}')">অর্ডার করুন</button></p>`).join('');
+document.getElementById('clist').innerHTML=CH.map(c=>`<p><b>${c[0]}</b> — ${c[1]}৳ <button class="btn" onclick="alert('China অর্ডার: ${c[0]}')">অর্ডার করুন</button></p>`).join('');
+// Admin: press logo 3 seconds
+let t;const logo=document.getElementById('logo');
+logo.addEventListener('pointerdown',()=>{t=setTimeout(()=>{alert('Admin Panel: Income • Tracking • AI Management • Security\n(এই ডেমোতে অ্যাডমিন প্যানেল এখানেই খুলবে)')},3000)});
+logo.addEventListener('pointerup',()=>clearTimeout(t));logo.addEventListener('pointerleave',()=>clearTimeout(t));
+</script></body></html>
