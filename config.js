@@ -1,2 +1,0 @@
-// Global Bazar Config - এক জায়গায় সব নিয়ম
-const GB_CONFIG={delivery:{dhakaChattogram:80,otherDistrict:130,china:200,mbTicketService:0},china:{first500g:200,extra500g:80,localExtra500g:40,maxSame:3,maxDifferent:5},ticket:{dhakaChattogramBus:680,dhakaChattogramTrain:345,dhakaChattogramPlane:3500,chattogramCoxBus:350,dhakaSylhetBus:550,dhakaKhulnaBus:600,delivery:0},entry:"FREE",sellerFreeMonths:3};
