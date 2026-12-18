@@ -1,1 +1,0 @@
-function askAI(){let q=document.getElementById('aiQ');if(!q)return;let a=document.getElementById('aiA');if(a)a.innerText='AI: আপনার জন্য সেরা অফার খুঁজে দিচ্ছি — চায়না প্রোডাক্ট, MB/মিনিট প্যাক, টিকেট, সেবা সব এক জায়গায়। আপনার প্রশ্ন: '+(q.value||'')+'।';}
