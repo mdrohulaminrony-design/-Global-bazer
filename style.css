@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Hind Siliguri',sans-serif;background:#0f0f14;color:#fff}
+a{text-decoration:none;color:inherit}header{position:sticky;top:0;background:#14141c;z-index:10}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ff7a00,#ff2d55,#7c3aed);display:grid;place-items:center;font-size:24px;font-weight:900}
+.top b{font-size:20px}.top small{display:block;color:#cbd5e1;font-size:12px}
+.pill{margin-left:auto;background:#1f2937;padding:8px 12px;border-radius:999px;font-size:13px;border:1px solid #333}.pill+.pill{margin-left:8px}
+nav{max-width:1100px;margin:auto;display:flex;gap:6px;overflow:auto;padding:0 16px 10px}nav a{white-space:nowrap;background:#1e1e2a;padding:8px 12px;border-radius:999px;font-size:13px}
+.hero{max-width:1100px;margin:16px auto;padding:28px 18px;background:linear-gradient(135deg,#1a0b2e,#3b0a3a,#0a2a4a);border-radius:22px}
+.badge{display:inline-block;background:#ff7a00;color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:38px;line-height:1.15;margin:14px 0 8px}.hero h1 span{background:linear-gradient(90deg,#ffb400,#ff2d55,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#e2e8f0}.search{width:100%;padding:14px;border-radius:14px;border:1px solid #444;background:#0f0f14;color:#fff;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.cta-orange{display:inline-block;background:linear-gradient(90deg,#ff7a00,#ff2d55);color:#fff;padding:13px 18px;border-radius:14px;font-weight:800;border:0;cursor:pointer}
+.cta-white{display:inline-block;background:#fff;color:#111;padding:13px 18px;border-radius:14px;font-weight:800}
+.small{font-size:12px;color:#cbd5e1}section{max-width:1100px;margin:auto;padding:14px 16px}h2{font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#1a1a24;border-radius:18px;padding:16px;border-top:4px solid #ff7a00}
+.card b{display:block;font-size:17px}.card span{display:block;color:#cbd5e1;font-size:13px;margin:6px 0}.price{color:#ffb400!important;font-size:22px!important}
+.c-blue{border-top-color:#3b82f6}.c-sky{border-top-color:#22d3ee}.c-green{border-top-color:#22c55e}.c-yellow{border-top-color:#facc15}.c-pink{border-top-color:#ec4899}.c-violet{border-top-color:#8b5cf6}
+.card.big{border-top-color:#ff7a00}.card input{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#0f0f14;color:#fff;margin:6px 0}
+.full{width:100%;text-align:center}.center{text-align:center;margin-top:14px}
+.talk{position:fixed;right:16px;bottom:16px;background:#ff7a00;padding:12px 16px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:20}
+footer{text-align:center;color:#94a3b8;padding:22px;font-size:13px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.hero h1{font-size:30px}.pill{display:none}}
