@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MB + মিনিট প্যাক অর্ডার - Global Bazar</title><link rel="stylesheet" href="style.css">
+<style>.pack{cursor:pointer}.pack.sel{outline:3px solid #ff8a00;transform:scale(1.02)}.op{cursor:pointer}.op.sel{background:#ff8a00!important;color:#fff!important}.ok{background:#d4edda;padding:14px;border-radius:12px;color:#155724;display:none}.err{background:#f8d7da;padding:12px;border-radius:12px;color:#721c24;display:none}.rule{background:#fff3cd;padding:14px;border-radius:12px}</style></head>
+<body>
+<header><div class="top"><div class="logo">G</div><div><b>Global Bazar</b><small>MB + মিনিট প্যাক • অর্ডার</small></div><a class="pill" href="index.html">← হোম</a></div></header>
+<section class="hero"><span class="badge">📱 প্যাক অর্ডার টেকিং আছে • ডেলিভারি ০</span><h1>MB + মিনিট প্যাক<br><span>অর্ডার করুন</span></h1><p>অপারেটর + নাম্বার + প্যাক দিলেই অর্ডার নেওয়া হবে। পেমেন্ট কনফার্ম করলেই প্যাক চলে যাবে।</p></section>
+<section><div class="rule"><b>📋 নিয়ম — আগে পড়ে নিন:</b><br>১. আগে পেমেন্ট করবেন, তারপর প্যাক পাঠানো হবে। টাকা না পেলে প্যাক পাঠানো হবে না।<br>২. নাম্বারটা ২ বার মিলিয়ে দেখবেন — ভুল নাম্বারে প্যাক গেলে ফেরত আসবে না।<br>৩. আপনার কোনো পুঁজি লাগবে না — কাস্টমার আগে টাকা দিবে, তারপর প্যাক যাবে।</div></section>
+<section><h2>📦 প্যাক বেছে নিন — কার্ডে ক্লিক করুন</h2><div class="grid2">
+<div class="card c-blue pack" data-pack="10GB MB প্যাক" data-price="250" onclick="pickPack(this)"><b>📱 10GB MB প্যাক</b><span>৩০ দিন মেয়াদ • সব অপারেটর</span><b class="price">৳ ২৫০</b><span>👆 ক্লিক করলে নিচে বসে যাবে</span></div>
+<div class="card c-green pack" data-pack="500 মিনিট প্যাক" data-price="300" onclick="pickPack(this)"><b>📞 500 মিনিট প্যাক</b><span>সব নম্বরে কথা বলা যাবে</span><b class="price">৳ ৩০০</b><span>👆 ক্লিক করলে নিচে বসে যাবে</span></div>
+<div class="card c-violet pack" data-pack="MB + মিনিট কম্বো" data-price="450" onclick="pickPack(this)"><b>🔥 MB + মিনিট কম্বো</b><span>MB + মিনিট একসাথে</span><b class="price">৳ ৪৫০</b><span>👆 ক্লিক করলে নিচে বসে যাবে</span></div>
+<div class="card c-yellow pack" data-pack="ছোট প্যাক" data-price="99" onclick="pickPack(this)"><b>⚡ ছোট প্যাক</b><span>দৈনিক / সাপ্তাহিক প্যাক</span><b class="price">৳ ৯৯ থেকে</b><span>👆 ক্লিক করলে নিচে বসে যাবে</span></div>
+</div></section>
+<section><h2>📝 প্যাক অর্ডার ফর্ম — এখানেই অর্ডার নেওয়া হবে</h2><div class="card big">
+<p><b>১. অপারেটর বেছে নিন — বাটনে ক্লিক করুন</b></p>
+<div class="row"><a class="cta-white op" onclick="pickOp(this)">গ্রামীণফোন</a><a class="cta-white op" onclick="pickOp(this)">বাংলালিংক</a><a class="cta-white op" onclick="pickOp(this)">রবি</a><a class="cta-white op" onclick="pickOp(this)">এয়ারটেল</a><a class="cta-white op" onclick="pickOp(this)">টেলিটক</a></div>
+<p><b>২. যে নাম্বারে প্যাক যাবে</b></p>
+<input id="num" placeholder="মোবাইল নাম্বার — যেমন: 01XXXXXXXXX">
+<p><b>৩. কোন প্যাক চান — উপরে কার্ডে ক্লিক করলেই এখানে বসবে</b></p>
+<input id="pack" placeholder="প্যাকের নাম — উপরে প্যাকে ক্লিক করুন" readonly>
+<p><b>৪. টাকার পরিমাণ — প্যাক বাছলেই অটো বসবে</b></p>
+<input id="amt" placeholder="টাকার পরিমাণ" readonly>
+<p><b>৫. পেমেন্টের Transaction ID</b></p>
+<input id="trx" placeholder="Transaction ID — পেমেন্ট করার পর যেটা পাবেন">
+<div id="err" class="err"></div>
+<div id="ok" class="ok"></div>
+<button class="cta-orange full" onclick="confirmOrder()">✅ প্যাক অর্ডার কনফার্ম করুন</button>
+<p class="small">ডেলিভারি ০ • নাম্বার ভুল হলে প্যাক ভুল নাম্বারে চলে যাবে — নাম্বারটা ২ বার মিলিয়ে দেখবেন। অ্যাডমিন অর্ডার দেখে প্যাক পাঠাবে। আগে পেমেন্ট, তারপর প্যাক — এটাই নিয়ম।</p>
+</div></section>
+<section><h2>❓ প্যাক অর্ডার নিয়ে প্রশ্ন?</h2><div class="card big"><p><b>প্যাক কখন পাবো?</b> — পেমেন্ট কনফার্ম হলেই অ্যাডমিন প্যাক পাঠাবে।</p><p><b>ভুল নাম্বার দিলে?</b> — অর্ডারের আগেই নাম্বারটা ২ বার মিলিয়ে নিন।</p><p><b>আগে টাকা দিতে হবে কেন?</b> — আপনি টাকা দিলে অ্যাডমিন সেই টাকা দিয়ে আপনার নাম্বারে প্যাক কিনে দিবে। পুঁজি ছাড়া এটাই নিরাপদ নিয়ম।</p></div></section>
+<a class="talk" href="ai.html">🤖 Let's Talk</a>
+<footer>© Global Bazar — প্যাক অর্ডার টেকিং আছে</footer>
+<script>
+var selOp='', selPack='';
+function pickPack(el){document.querySelectorAll('.pack').forEach(function(p){p.classList.remove('sel')});el.classList.add('sel');selPack=el.getAttribute('data-pack');document.getElementById('pack').value=selPack;document.getElementById('amt').value=el.getAttribute('data-price');document.getElementById('err').style.display='none';window.scrollTo({top:document.getElementById('num').offsetTop-80,behavior:'smooth'});}
+function pickOp(el){document.querySelectorAll('.op').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');selOp=el.textContent.trim();document.getElementById('err').style.display='none';}
+function confirmOrder(){
+ var num=document.getElementById('num').value.trim(), trx=document.getElementById('trx').value.trim(), err=document.getElementById('err'), ok=document.getElementById('ok');
+ err.style.display='none'; ok.style.display='none';
+ if(!selOp){err.textContent='⚠️ আগে অপারেটর বাছুন — উপরে অপারেটরের বাটনে ক্লিক করুন।';err.style.display='block';return;}
+ if(!selPack){err.textContent='⚠️ আগে প্যাক বাছুন — উপরে প্যাকের কার্ডে ক্লিক করুন।';err.style.display='block';return;}
+ if(!/^01[0-9]{9}$/.test(num)){err.textContent='⚠️ নাম্বারটা ঠিক নাই — 01 দিয়ে শুরু ১১ সংখ্যার নাম্বার দিন, ২ বার মিলিয়ে দেখুন।';err.style.display='block';return;}
+ if(!trx){err.textContent='⚠️ Transaction ID দিন — পেমেন্ট না করলে প্যাক পাঠানো হবে না। আগে পেমেন্ট, তারপর প্যাক।';err.style.display='block';return;}
+ var order='GB-MB-'+Date.now().toString().slice(-6);
+ ok.innerHTML='✅ <b>অর্ডার নেওয়া হয়েছে!</b><br>অর্ডার নম্বর: <b>'+order+'</b><br>অপারেটর: '+selOp+' | প্যাক: '+selPack+' | নাম্বার: '+num+' | টাকা: ৳ '+document.getElementById('amt').value+'<br>পেমেন্ট কনফার্ম হলেই প্যাক আপনার নাম্বারে চলে যাবে। এই অর্ডার নম্বরটা মনে রাখুন।';
+ ok.style.display='block';
+}
+</script></body></html>
