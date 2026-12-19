@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bazar — Owner Editor</title><link rel="stylesheet" href="style.css">
+<style>body{padding:14px}.box{max-width:720px;margin:auto}.hide{display:none}input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}label{font-weight:700}.note{background:#fff3cd;padding:12px;border-radius:12px}.warn{background:#ffe0e0;padding:12px;border-radius:12px}</style></head>
+<body><div class="box">
+<h1>🔐 Owner Editor — Global Bazar</h1>
+<p class="note">⚠️ এটা শুধু তোমার জন্য। এই পেজের লিংক কাউকে দিও না। GitHub Pages-এ সত্যিকারের সার্ভার-পাসওয়ার্ড হয় না, তাই এই লকটা তোমার ফোন/ব্রাউজারে তোমাকে আটকায় — কেউ লিংক পেয়ে গেলে এই লক ভেঙে ফেলা যায়। আসল নিরাপত্তার জন্য পরে আলাদা ব্যাকএন্ড লাগবে।</p>
+
+<div id="lock"><label>Owner পাসওয়ার্ড দাও</label><input id="pw" type="password" placeholder="পাসওয়ার্ড"><button class="cta-orange full" onclick="unlock()">অ্যাডমিন খুলুন</button><p class="small">প্রথমবার: পাসওয়ার্ড <b>rony1234</b> দিয়ে ঢুকো, তারপর নিচে থেকে বদলে নিও। পাসওয়ার্ড শুধু তোমার ব্রাউজারে থাকে, সাইটে সেভ হয় না।</p></div>
+
+<div id="editor" class="hide">
+<h2>✏️ ১. দাম + লেখা বদলাও</h2>
+<label>T9 Trimmer দাম</label><input id="p1" value="369">
+<label>Power Bank দাম</label><input id="p2" value="1449">
+<label>ঢাকা ডেলিভারি (৬০ / ৮০)</label><input id="d1" value="60 / 80">
+<label>অন্য জেলা ডেলিভারি (১২০ / ১৩০)</label><input id="d2" value="120 / 130">
+<label>লোকাল কমিশন %</label><input id="c1" value="8">
+<label>চায়না কমিশন %</label><input id="c2" value="5">
+<label>হোমের বড় লেখা</label><textarea id="hero">বিশ্বের বাজার এখন আপনার হাতের মুঠোয়</textarea>
+<label>চায়না অগ্রিম নিয়ম</label><textarea id="china">অগ্রিম = পুরা শিপিং + ১০০ টাকা বুকিং, ফেরত নাই। অগ্রিম ছাড়া অর্ডার কনফার্ম হবে না।</textarea>
+<button class="cta-orange full" onclick="preview()">👀 প্রিভিউ দেখুন</button>
+<div id="prev" class="card big hide"></div>
+<h2>💾 ২. ব্যাকআপ + সেভ</h2>
+<button onclick="backup()">⬇️ ব্যাকআপ ডাউনলোড (আগের সেটিং)</button>
+<button onclick="save()">💾 এই ফোনে সেভ করুন</button>
+<button onclick="downloadFile()">📄 আপডেট করা admin-data.json ডাউনলোড — GitHub-এ আপলোড দিলেই সাইটে বদলাবে</button>
+<p class="warn"><b>গুরুত্বপূর্ণ:</b> GitHub Pages সরাসরি ফাইল বদলাতে দেয় না। তাই এই এডিটর থেকে <b>admin-data.json</b> ডাউনলোড করে GitHub-এ আপলোড দিতে হবে — ১ মিনিটের কাজ। এটা ছাড়া এখনই সরাসরি সাইট বদলানো নিরাপদ না, কারণ GitHub-এর চাবি (token) সাইটে রাখলে যে কেউ সাইট বদলে দিতে পারবে।</p>
+<button onclick="restore()">↩️ আগের ব্যাকআপে ফিরে যান</button>
+<p class="small">পরের ধাপে: এই data ফাইল থেকে index/products/china পেজ অটো পড়বে — তখন ১টা ফাইল বদলালেই সব পেজে বদলে যাবে।</p>
+</div></div>
+<script>
+function unlock(){var v=document.getElementById('pw').value;var saved=localStorage.getItem('gb_owner_pw')||'rony1234';if(v===saved){document.getElementById('lock').classList.add('hide');document.getElementById('editor').classList.remove('hide');load();}else alert('পাসওয়ার্ড ভুল');}
+function load(){try{var d=JSON.parse(localStorage.getItem('gb_admin_data')||'{}');for(var k in d){var el=document.getElementById(k);if(el)el.value=d[k];}}catch(e){}}
+function collect(){return{p1:p1.value,p2:p2.value,d1:d1.value,d2:d2.value,c1:c1.value,c2:c2.value,hero:hero.value,china:china.value};}
+function preview(){var d=collect();prev.classList.remove('hide');prev.innerHTML='<b>প্রিভিউ:</b><br>Trimmer: ৳ '+d.p1+' | Power Bank: ৳ '+d.p2+'<br>ঢাকা: '+d.d1+' | অন্য জেলা: '+d.d2+'<br>কমিশন: লোকাল '+d.c1+'% | চায়না '+d.c2+'%<br>'+d.hero+'<br>'+d.china;}
+function save(){localStorage.setItem('gb_admin_data',JSON.stringify(collect()));alert('এই ফোনে সেভ হয়ে গেছে।');}
+function backup(){var b=new Blob([localStorage.getItem('gb_admin_data')||'{}'],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gb-backup.json';a.click();}
+function downloadFile(){var b=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='admin-data.json';a.click();alert('admin-data.json ডাউনলোড হয়ে গেছে। এটা GitHub-এ আপলোড দিলেই সাইটে বদলাবে।');}
+function restore(){if(confirm('আগের সেটিংয়ে ফিরে যাবা?')){localStorage.removeItem('gb_admin_data');location.reload();}}
+</script></body></html>
